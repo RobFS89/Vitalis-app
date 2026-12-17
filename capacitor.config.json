@@ -1,0 +1,8 @@
+{
+  "appId": "com.exonos.vitalis",
+  "appName": "Vitalis",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
