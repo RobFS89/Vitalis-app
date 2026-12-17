@@ -1,0 +1,3626 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050a14" id="meta-theme-color">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<title>Vitalis — by EXONOS • Beyond the code</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  :root {
+    /* ===== CYBER VITAL 3D (DARK DEFAULT) ===== */
+    --header-h: 74px;
+    --brand: #10b981;
+    --brand-2: #06b6d4;
+    --brand-3: #8b5cf6;
+    --brand-grad: linear-gradient(135deg, #10b981 0%, #06b6d4 52%, #8b5cf6 100%);
+    --brand-soft: rgba(6, 182, 212, 0.16);
+    --brand-glow: rgba(6, 182, 212, 0.45);
+
+    --bg: #050a14;
+    --bg-deep: #030710;
+    --surface: rgba(13, 23, 42, 0.74);
+    --surface-solid: #0f1a2e;
+    --surface-2: rgba(24, 38, 66, 0.68);
+    --surface-hover: rgba(36, 56, 94, 0.75);
+    --header-bg: rgba(7, 13, 26, 0.88);
+    --border: rgba(125, 211, 252, 0.18);
+    --border-bright: rgba(56, 189, 248, 0.36);
+    --highlight-top: rgba(255, 255, 255, 0.14);
+
+    --text: #f0f9ff;
+    --muted: #94a9c9;
+
+    --red: #fb7185;
+    --red-solid: #f43f5e;
+    --red-soft: rgba(244, 63, 94, 0.18);
+    --yellow: #fbbf24;
+    --yellow-text: #fde047;
+    --yellow-soft: rgba(245, 158, 11, 0.18);
+    --green: #34d399;
+    --green-solid: #10b981;
+    --green-soft: rgba(16, 185, 129, 0.18);
+    --blue: #38bdf8;
+    --blue-soft: rgba(56, 189, 248, 0.18);
+    --violet: #a78bfa;
+    --violet-soft: rgba(139, 92, 246, 0.2);
+
+    --shadow-3d:
+      0 20px 44px -12px rgba(0, 0, 0, 0.72),
+      0 6px 18px -4px rgba(6, 182, 212, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --shadow-btn:
+      0 10px 24px -6px rgba(6, 182, 212, 0.48),
+      0 3px 0 rgba(4, 120, 87, 0.7),
+      inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    --grid-color: rgba(6, 182, 212, 0.14);
+    --orb-opacity: 0.42;
+    --radius: 22px;
+  }
+
+  /* ===== BIO-CRYSTAL 3D (LIGHT THEME) ===== */
+  [data-theme="light"] {
+    --brand: #059669;
+    --brand-2: #0284c7;
+    --brand-3: #7c3aed;
+    --brand-grad: linear-gradient(135deg, #059669 0%, #0284c7 52%, #7c3aed 100%);
+    --brand-soft: rgba(2, 132, 199, 0.12);
+    --brand-glow: rgba(2, 132, 199, 0.28);
+
+    --bg: #eaf2f8;
+    --bg-deep: #dde9f4;
+    --surface: rgba(255, 255, 255, 0.8);
+    --surface-solid: #ffffff;
+    --surface-2: rgba(235, 244, 252, 0.85);
+    --surface-hover: rgba(220, 236, 248, 0.95);
+    --header-bg: rgba(255, 255, 255, 0.9);
+    --border: rgba(14, 116, 144, 0.16);
+    --border-bright: rgba(2, 132, 199, 0.35);
+    --highlight-top: rgba(255, 255, 255, 0.95);
+
+    --text: #0f172a;
+    --muted: #475569;
+
+    --red: #e11d48;
+    --red-solid: #e11d48;
+    --red-soft: rgba(225, 29, 72, 0.11);
+    --yellow: #d97706;
+    --yellow-text: #92400e;
+    --yellow-soft: rgba(245, 158, 11, 0.15);
+    --green: #059669;
+    --green-solid: #059669;
+    --green-soft: rgba(5, 150, 105, 0.12);
+    --blue: #0284c7;
+    --blue-soft: rgba(2, 132, 199, 0.12);
+    --violet: #7c3aed;
+    --violet-soft: rgba(124, 58, 237, 0.12);
+
+    --shadow-3d:
+      0 18px 36px -14px rgba(15, 23, 42, 0.14),
+      0 6px 16px -6px rgba(2, 132, 199, 0.12),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    --shadow-btn:
+      0 10px 22px -6px rgba(2, 132, 199, 0.42),
+      0 3px 0 rgba(3, 105, 161, 0.45),
+      inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    --grid-color: rgba(2, 132, 199, 0.11);
+    --orb-opacity: 0.35;
+  }
+
+  * { box-sizing: border-box; }
+  html {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    transition: background .35s ease, color .35s ease;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    padding-top: var(--header-h);
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    position: relative;
+    overflow-x: clip;
+  }
+  .hidden { display: none !important; }
+
+  /* ===== CENÁRIO 3D BIOLUMINESCENTE DE FUNDO ===== */
+  .scene-3d {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    perspective: 900px;
+  }
+  .scene-grid {
+    position: absolute;
+    left: -35%;
+    right: -35%;
+    bottom: -22%;
+    height: 68vh;
+    background-image:
+      linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+    background-size: 46px 46px;
+    transform: rotateX(68deg);
+    transform-origin: center bottom;
+    mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 55%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 55%, transparent 100%);
+    animation: gridScroll 16s linear infinite;
+  }
+  @keyframes gridScroll {
+    from { background-position: 0 0; }
+    to { background-position: 0 46px; }
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(78px);
+    opacity: var(--orb-opacity);
+    animation: floatOrb 18s ease-in-out infinite alternate;
+  }
+  .orb-1 {
+    width: 380px; height: 380px;
+    top: -110px; left: -90px;
+    background: radial-gradient(circle, #10b981 0%, transparent 70%);
+  }
+  .orb-2 {
+    width: 420px; height: 420px;
+    top: 22%; right: -130px;
+    background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+    animation-delay: -5s;
+    animation-duration: 22s;
+  }
+  .orb-3 {
+    width: 360px; height: 360px;
+    bottom: -90px; left: 26%;
+    background: radial-gradient(circle, #8b5cf6 0%, transparent 70%);
+    animation-delay: -11s;
+    animation-duration: 20s;
+  }
+  @keyframes floatOrb {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    50%  { transform: translate3d(26px, -22px, 0) scale(1.1); }
+    100% { transform: translate3d(-18px, 24px, 0) scale(0.95); }
+  }
+  body.fx-reduced .scene-grid,
+  body.fx-reduced .orb { animation: none; }
+
+  /* ===== HEADER 100% FIXO NO TOPO — LOGO ALINHADA À ESQUERDA ===== */
+  header.app-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 80;
+    background: var(--header-bg);
+    backdrop-filter: blur(22px) saturate(175%);
+    -webkit-backdrop-filter: blur(22px) saturate(175%);
+    border-bottom: 1px solid var(--border-bright);
+    box-shadow:
+      0 12px 32px -10px rgba(0, 0, 0, 0.45),
+      0 2px 14px -4px rgba(6, 182, 212, 0.22);
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+  }
+  .header-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    min-width: 0;
+  }
+
+  /* ===== LOGO VITALIS 3D COM PULSO VITAL PASSANDO EM 3D ===== */
+  .logo-3d-stage {
+    perspective: 420px;
+    flex-shrink: 0;
+  }
+  .logo-3d {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: linear-gradient(150deg, #0d253f 0%, #071224 55%, #17123a 100%);
+    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    display: grid;
+    place-items: center;
+    transform-style: preserve-3d;
+    box-shadow:
+      0 5px 0 #041224,
+      0 12px 26px -4px rgba(6, 182, 212, 0.6),
+      0 0 18px -2px rgba(16, 185, 129, 0.38),
+      inset 0 2px 4px rgba(255, 255, 255, 0.3),
+      inset 0 -4px 10px rgba(139, 92, 246, 0.45);
+    animation: logoFloat3D 5.5s ease-in-out infinite;
+    overflow: hidden;
+  }
+  .brand-left:hover .logo-3d {
+    box-shadow:
+      0 6px 0 #041224,
+      0 16px 32px -4px rgba(16, 185, 129, 0.72),
+      0 0 24px -2px rgba(56, 189, 248, 0.55),
+      inset 0 2px 5px rgba(255, 255, 255, 0.4);
+  }
+  @keyframes logoFloat3D {
+    0%, 100% { transform: rotateX(7deg) rotateY(-8deg) translateY(0px); }
+    50%      { transform: rotateX(-5deg) rotateY(8deg) translateY(-1.5px); }
+  }
+  .logo-3d::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      rgba(16, 185, 129, 0.75) 65deg,
+      rgba(34, 211, 238, 0.95) 130deg,
+      rgba(139, 92, 246, 0.8) 195deg,
+      transparent 265deg
+    );
+    animation: spinHalo 4.8s linear infinite;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .logo-3d::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 14px;
+    background:
+      linear-gradient(160deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.03) 34%, transparent 50%),
+      radial-gradient(circle at 50% 65%, rgba(6, 182, 212, 0.22), rgba(5, 12, 26, 0.95) 75%);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25);
+    pointer-events: none;
+  }
+  @keyframes spinHalo {
+    to { transform: rotate(360deg); }
+  }
+
+  .logo-3d svg {
+    position: relative;
+    z-index: 3;
+    width: 46px;
+    height: 46px;
+    overflow: visible;
+    transform: translateZ(10px);
+  }
+  .vital-grid-bg {
+    stroke: rgba(56, 189, 248, 0.14);
+    stroke-width: 0.7;
+  }
+  .vital-v-depth {
+    fill: none;
+    stroke: rgba(15, 23, 42, 0.85);
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .vital-v-frame {
+    fill: none;
+    stroke: url(#vitalFrameGrad);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.62;
+  }
+  .vital-ghost {
+    fill: none;
+    stroke: rgba(56, 189, 248, 0.22);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .vital-shadow-3d {
+    fill: none;
+    stroke: rgba(2, 6, 23, 0.9);
+    stroke-width: 5.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 38 112;
+    stroke-dashoffset: 188;
+    animation: ecgPulsePass3D 1.85s linear infinite;
+    filter: blur(1.4px);
+  }
+  .vital-extrude-3d {
+    fill: none;
+    stroke: #0369a1;
+    stroke-width: 4.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 38 112;
+    stroke-dashoffset: 188;
+    animation: ecgPulsePass3D 1.85s linear infinite;
+    opacity: 0.85;
+  }
+  .vital-wave-3d {
+    fill: none;
+    stroke: url(#vitalLineGrad);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 38 112;
+    stroke-dashoffset: 188;
+    animation: ecgPulsePass3D 1.85s linear infinite;
+    filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.95));
+  }
+  .vital-core-3d {
+    fill: none;
+    stroke: #ecfeff;
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 34 116;
+    stroke-dashoffset: 188;
+    animation: ecgPulsePass3D 1.85s linear infinite;
+    opacity: 0.92;
+  }
+  @keyframes ecgPulsePass3D {
+    0%   { stroke-dashoffset: 188; }
+    100% { stroke-dashoffset: 38; }
+  }
+
+  .brand-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    min-width: 0;
+  }
+  .brand-title {
+    font-size: clamp(20px, 4.8vw, 25px);
+    font-weight: 900;
+    letter-spacing: -0.6px;
+    line-height: 1.05;
+    background: linear-gradient(135deg, var(--text) 18%, #38bdf8 65%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 10px rgba(6, 182, 212, 0.2));
+  }
+  [data-theme="light"] .brand-title {
+    background: linear-gradient(135deg, #0f172a 15%, #0284c7 68%, #059669 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .brand-exonos {
+    margin-top: 2px;
+    font-size: clamp(9px, 2.3vw, 10.5px);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: var(--brand-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    white-space: nowrap;
+  }
+  .brand-exonos .by-tag {
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: lowercase;
+    opacity: 0.85;
+  }
+
+  /* CONTROLES À DIREITA NO HEADER */
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .hdr-btn {
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 13px;
+    border: 1px solid var(--border-bright);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px -6px rgba(0,0,0,0.4), inset 0 1px 0 var(--highlight-top);
+    transition: transform .16s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    white-space: nowrap;
+  }
+  .hdr-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--brand-2);
+    box-shadow: 0 10px 20px -6px var(--brand-glow), inset 0 1px 0 var(--highlight-top);
+  }
+  .hdr-btn:active { transform: translateY(1px) scale(0.97); }
+  .hdr-btn.icon-only { width: 40px; padding: 0; font-size: 17px; }
+
+
+  /* ===== NAVEGAÇÃO DESKTOP 3D ===== */
+  nav.desktop-nav {
+    position: sticky;
+    top: calc(var(--header-h) + 8px);
+    z-index: 55;
+    max-width: 1020px;
+    margin: 12px auto 0;
+    padding: 6px;
+    border-radius: 18px;
+    background: var(--surface);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-bright);
+    box-shadow: var(--shadow-3d);
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+  }
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: all .2s cubic-bezier(.22,1,.36,1);
+  }
+  .nav-btn:hover {
+    background: var(--surface-2);
+    color: var(--text);
+    transform: translateY(-1px);
+  }
+  .nav-btn.active {
+    background: var(--brand-grad);
+    color: #ffffff;
+    box-shadow: 0 8px 20px -6px var(--brand-glow), inset 0 1px 1px rgba(255,255,255,0.35);
+  }
+
+  /* ===== DOCK FLUTUANTE 3D MOBILE ===== */
+  nav.mobile-nav {
+    display: none;
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 75;
+    background: var(--header-bg);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid var(--border-bright);
+    border-radius: 22px;
+    padding: 6px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 3px;
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.55),
+      0 0 24px -6px var(--brand-glow),
+      inset 0 1px 0 var(--highlight-top);
+  }
+  .mnav-btn {
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 7px 2px;
+    border-radius: 15px;
+    font-size: 9.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s ease;
+  }
+  .mnav-btn .ico { font-size: 18px; line-height: 1; transition: transform .2s ease; }
+  .mnav-btn.active {
+    color: #fff;
+    background: var(--brand-grad);
+    box-shadow: 0 6px 16px -4px var(--brand-glow), inset 0 1px 1px rgba(255,255,255,0.35);
+    transform: translateY(-2px);
+  }
+  .mnav-btn.active .ico { transform: scale(1.12); }
+
+  @media (max-width: 780px) {
+    nav.desktop-nav { display: none; }
+    nav.mobile-nav { display: grid; }
+  }
+
+  /* ===== CONTAINER & CARDS 3D ===== */
+  main.wrapper {
+    position: relative;
+    z-index: 10;
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 18px 14px 36px;
+  }
+  .tab-sec {
+    animation: tabEnter .32s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes tabEnter {
+    from { opacity: 0; transform: translateY(12px) scale(0.99); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 900;
+    margin: 2px 0 14px;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .card {
+    position: relative;
+    background: var(--surface);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--border-bright);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow-3d);
+    margin-bottom: 16px;
+    transform-style: preserve-3d;
+    transition: transform .24s cubic-bezier(.22,1,.36,1), box-shadow .28s ease, border-color .25s ease;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), rgba(56, 189, 248, 0.11), transparent 55%);
+    opacity: 0;
+    transition: opacity .25s ease;
+    pointer-events: none;
+  }
+  .card:hover::before { opacity: 1; }
+  .card.accent-emerald { border-top: 3px solid #10b981; }
+  .card.accent-cyan    { border-top: 3px solid #06b6d4; }
+  .card.accent-violet  { border-top: 3px solid #8b5cf6; }
+  .card.accent-coral   { border-top: 3px solid #f43f5e; }
+  .card.accent-amber   { border-top: 3px solid #f59e0b; }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .card-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: -0.2px;
+  }
+  .muted { color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .small { font-size: 12px; color: var(--muted); }
+
+  /* ===== BOTÕES 3D TÁTEIS ===== */
+  .btn {
+    background: var(--brand-grad);
+    color: #fff;
+    border: 0;
+    border-radius: 13px;
+    padding: 10px 17px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: var(--shadow-btn);
+    transition: transform .15s cubic-bezier(.22,1,.36,1), filter .2s ease, box-shadow .2s ease;
+    position: relative;
+  }
+  .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .btn:active { transform: translateY(2px) scale(0.98); box-shadow: 0 3px 10px -4px var(--brand-glow); }
+  .btn.ghost {
+    background: var(--surface-2);
+    color: var(--blue);
+    border: 1px solid var(--border-bright);
+    box-shadow: 0 6px 14px -6px rgba(0,0,0,0.28), inset 0 1px 0 var(--highlight-top);
+  }
+  .btn.ghost:hover { background: var(--brand-soft); border-color: var(--brand-2); }
+  .btn.soft {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: 0 5px 12px -6px rgba(0,0,0,0.25), inset 0 1px 0 var(--highlight-top);
+  }
+  .btn.soft:hover { background: var(--surface-hover); }
+  .btn.danger {
+    background: var(--red-soft);
+    color: var(--red);
+    border: 1px solid rgba(244, 63, 94, 0.4);
+    box-shadow: 0 6px 16px -6px rgba(244, 63, 94, 0.35);
+  }
+  .btn.danger:hover { background: var(--red-solid); color: #fff; }
+  .btn.sm { padding: 7px 13px; font-size: 12px; border-radius: 11px; }
+
+  /* ===== PILLS & BADGES ===== */
+  .pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    border: 1px solid transparent;
+  }
+  .pill.green   { background: var(--green-soft); color: var(--green); border-color: rgba(16,185,129,0.3); }
+  .pill.yellow  { background: var(--yellow-soft); color: var(--yellow-text); border-color: rgba(245,158,11,0.3); }
+  .pill.red     { background: var(--red-soft); color: var(--red); border-color: rgba(244,63,94,0.35); }
+  .pill.brand   { background: var(--brand-soft); color: var(--blue); border-color: rgba(6,182,212,0.32); }
+  .pill.blue    { background: var(--blue-soft); color: var(--blue); border-color: rgba(56,189,248,0.32); }
+  .pill.neutral { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
+
+  /* ===== HERO USER 3D CARD ===== */
+  .hero-user {
+    background: linear-gradient(135deg, #064e3b 0%, #0e7490 48%, #4c1d95 100%);
+    color: #fff;
+    border: 1px solid rgba(125, 211, 252, 0.38);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow:
+      0 22px 46px -14px rgba(6, 182, 212, 0.45),
+      0 8px 24px -8px rgba(139, 92, 246, 0.35),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.35);
+  }
+  .hero-user::after {
+    content: "";
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.35), transparent 65%);
+    pointer-events: none;
+  }
+  .hero-wave-bg {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 44px;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+  .hero-user .hello {
+    font-size: 11px;
+    opacity: 0.92;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-weight: 800;
+    color: #a7f3d0;
+  }
+  .hero-user .uname {
+    font-size: clamp(22px, 5vw, 28px);
+    font-weight: 900;
+    margin: 4px 0;
+    letter-spacing: -0.5px;
+    text-shadow: 0 4px 16px rgba(0,0,0,0.28);
+  }
+  .hero-user .uage { font-size: 13px; opacity: 0.94; font-weight: 500; }
+  .clock-box {
+    position: relative;
+    z-index: 2;
+    background: rgba(5, 12, 28, 0.38);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 12px 18px;
+    border-radius: 16px;
+    text-align: right;
+    min-width: 185px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 10px 24px -8px rgba(0,0,0,0.4);
+  }
+  .clock-time {
+    font-size: 26px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+  }
+  .clock-date { font-size: 12px; opacity: 0.92; margin-top: 3px; text-transform: capitalize; }
+  @media (max-width: 560px) {
+    .clock-box { width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; }
+  }
+
+  /* ===== PROGRESS BAR 3D LÍQUIDA ===== */
+  .pbar {
+    height: 14px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 3px 6px rgba(0,0,0,0.28);
+    overflow: hidden;
+    margin: 12px 0;
+  }
+  .pbar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981 0%, #06b6d4 60%, #8b5cf6 100%);
+    border-radius: 999px;
+    box-shadow: 0 0 14px rgba(6, 182, 212, 0.7);
+    transition: width .45s cubic-bezier(.22,1,.36,1);
+    position: relative;
+  }
+  .pbar-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+    animation: shimmer 2.4s infinite;
+  }
+  @keyframes shimmer {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(100%); }
+  }
+
+  /* ===== ESCALA VISUAL DE IMC 3D ===== */
+  .bmi-scale {
+    position: relative;
+    height: 16px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #38bdf8 0%, #38bdf8 18%, #10b981 18%, #10b981 45%, #fbbf24 45%, #fbbf24 68%, #f97316 68%, #f97316 84%, #f43f5e 84%, #f43f5e 100%);
+    margin: 18px 0 8px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.28), 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .bmi-marker {
+    position: absolute;
+    top: -6px;
+    width: 28px;
+    height: 28px;
+    margin-left: -14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #38bdf8 60%, #0369a1 100%);
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.45), 0 0 14px rgba(56, 189, 248, 0.85);
+    transition: left .45s cubic-bezier(.22,1,.36,1);
+  }
+  .bmi-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .kpi {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 11px 13px;
+    box-shadow: inset 0 1px 0 var(--highlight-top), 0 6px 14px -8px rgba(0,0,0,0.28);
+  }
+  .kpi .lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .kpi .val { font-size: 18px; font-weight: 900; margin-top: 3px; }
+
+  /* ===== FORMS ===== */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .field input, .field select, .field textarea {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 13px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.14);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--brand-2);
+    box-shadow: 0 0 0 3px var(--brand-soft), inset 0 2px 5px rgba(0,0,0,0.14);
+  }
+
+  /* ===== ANEL 3D DE HIDRATAÇÃO & GRÁFICO 7 DIAS ===== */
+  .water-hero {
+    display: grid;
+    grid-template-columns: 196px 1fr;
+    gap: 22px;
+    align-items: center;
+  }
+  @media (max-width: 620px) {
+    .water-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  }
+  .ring-wrap {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, rgba(6,182,212,0.18), rgba(13,23,42,0.35));
+    box-shadow:
+      0 14px 32px -8px rgba(6, 182, 212, 0.35),
+      inset 0 2px 6px rgba(255,255,255,0.14),
+      inset 0 -8px 18px rgba(0,0,0,0.28);
+    display: grid;
+    place-items: center;
+  }
+  .ring-wrap.burst { animation: waterBurst .55s ease; }
+  @keyframes waterBurst {
+    0%   { transform: scale(1); box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.75); }
+    50%  { transform: scale(1.06); box-shadow: 0 0 0 18px rgba(6, 182, 212, 0); }
+    100% { transform: scale(1); }
+  }
+  .ring-wrap svg { transform: rotate(-90deg); width: 168px; height: 168px; overflow: visible; }
+  .ring-bg { fill: none; stroke: var(--surface-2); stroke-width: 13; }
+  .ring-fg {
+    fill: none;
+    stroke: url(#waterRingGrad);
+    stroke-width: 13;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.75));
+    transition: stroke-dashoffset .5s cubic-bezier(.22,1,.36,1);
+  }
+  .ring-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .ring-ml { font-size: 26px; font-weight: 900; line-height: 1.1; }
+  .ring-pct { font-size: 12px; color: var(--blue); font-weight: 700; margin-top: 3px; }
+  .quick-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 13px 0; }
+  @media (max-width: 620px) { .quick-row { justify-content: center; } }
+
+  .bars-7 {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    align-items: end;
+    height: 164px;
+    padding-top: 16px;
+  }
+  .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+  .bar-track {
+    width: 100%; max-width: 40px; height: 112px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+    box-shadow: inset 0 4px 8px rgba(0,0,0,0.22);
+  }
+  .bar-fill {
+    width: 100%;
+    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 -4px 14px rgba(56, 189, 248, 0.55), inset 0 2px 2px rgba(255,255,255,0.45);
+    transition: height .45s cubic-bezier(.22,1,.36,1);
+  }
+  .bar-fill.hit {
+    background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+    box-shadow: 0 -4px 16px rgba(16, 185, 129, 0.65), inset 0 2px 2px rgba(255,255,255,0.5);
+  }
+  .bar-lbl { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+  .bar-val { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+
+  /* ===== LIST ITEMS 3D ===== */
+  .list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+    font-size: 13px;
+    box-shadow: inset 0 1px 0 var(--highlight-top);
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .list-item:hover { transform: translateX(3px); border-color: var(--border-bright); }
+  .del-btn {
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 15px;
+    padding: 5px 9px;
+    border-radius: 9px;
+    transition: all .15s;
+  }
+  .del-btn:hover { background: var(--red-soft); color: var(--red); }
+
+  /* ===== SWITCH TOGGLE 3D ===== */
+  .switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .switch-row:last-child { border-bottom: 0; }
+  .switch { position: relative; width: 50px; height: 28px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0; cursor: pointer;
+    background: var(--surface-2);
+    border: 1px solid var(--border-bright);
+    border-radius: 999px;
+    transition: .25s;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.28);
+  }
+  .slider::before {
+    content: ""; position: absolute; left: 3px; top: 3px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: linear-gradient(145deg, #fff, #cbd5e1);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    transition: .25s cubic-bezier(.22,1,.36,1);
+  }
+  .switch input:checked + .slider {
+    background: var(--brand-grad);
+    border-color: transparent;
+    box-shadow: 0 0 12px var(--brand-glow);
+  }
+  .switch input:checked + .slider::before { transform: translateX(22px); }
+
+  /* ===== EXAMES DE SANGUE 3D ===== */
+  .patient-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .patient-bar .lbl { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+  .patient-bar .v { font-size: 15px; font-weight: 800; margin-top: 3px; }
+  .exam-panel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 640px) { .exam-panel { grid-template-columns: 1fr; } }
+  .ecol {
+    border-radius: 18px;
+    padding: 14px;
+    min-height: 92px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-3d);
+  }
+  .ecol h3 { margin: 0 0 9px; font-size: 14px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+  .ecol h3 b { font-size: 20px; }
+  .ecol.green  { background: var(--green-soft); border-color: rgba(16,185,129,0.32); } .ecol.green h3 { color: var(--green); }
+  .ecol.yellow { background: var(--yellow-soft); border-color: rgba(245,158,11,0.32); } .ecol.yellow h3 { color: var(--yellow-text); }
+  .ecol.red    { background: var(--red-soft); border-color: rgba(244,63,94,0.35); } .ecol.red h3 { color: var(--red); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    background: var(--surface-solid);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border-bright);
+    cursor: pointer;
+    box-shadow: 0 4px 10px -4px rgba(0,0,0,0.28);
+    transition: transform .15s, border-color .15s, box-shadow .15s;
+  }
+  .chip:hover { transform: translateY(-2px); border-color: var(--brand-2); box-shadow: 0 6px 14px -4px var(--brand-glow); }
+
+  .crow { display: grid; grid-template-columns: 125px 1fr 28px; gap: 10px; align-items: center; margin-bottom: 9px; font-size: 13px; font-weight: 600; }
+  .cbar { display: flex; height: 24px; border-radius: 10px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); }
+  .seg { color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; min-width: 0; }
+  .seg.green  { background: linear-gradient(180deg, #34d399, #059669); }
+  .seg.yellow { background: linear-gradient(180deg, #fcd34d, #d97706); color: #3b2600; }
+  .seg.red    { background: linear-gradient(180deg, #fb7185, #e11d48); }
+  .ctot { color: var(--muted); text-align: right; font-weight: 800; }
+
+  .bio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 13px; }
+  .bio-card {
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--green);
+    border-radius: 18px;
+    padding: 15px 17px;
+    box-shadow: var(--shadow-3d);
+    transition: box-shadow .25s, transform .25s;
+    scroll-margin-top: calc(var(--header-h) + 24px);
+  }
+  .bio-card:hover { transform: translateY(-3px); }
+  .bio-card.red { border-left-color: var(--red); }
+  .bio-card.yellow { border-left-color: var(--yellow); }
+  .bio-card.flash { box-shadow: 0 0 0 3px var(--brand-2), 0 0 28px var(--brand-glow); transform: scale(1.02); }
+  .ctop { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); font-weight: 700; }
+  .bval { font-size: 26px; font-weight: 900; margin: 5px 0 2px; }
+  .bval small { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .bref { font-size: 12px; color: var(--muted); }
+  .track { position: relative; height: 11px; border-radius: 999px; background: var(--surface-2); margin-top: 14px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.25); }
+  .band { position: absolute; top: 0; bottom: 0; background: rgba(6, 182, 212, 0.36); border-radius: 999px; }
+  .mk {
+    position: absolute; top: -4.5px; width: 20px; height: 20px; margin-left: -10px;
+    border-radius: 50%; border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.45);
+  }
+  .mk.red { background: var(--red-solid); box-shadow: 0 0 12px rgba(244,63,94,0.8); }
+  .mk.yellow { background: var(--yellow); box-shadow: 0 0 12px rgba(251,191,36,0.8); }
+  .mk.green { background: var(--green-solid); box-shadow: 0 0 12px rgba(16,185,129,0.8); }
+
+  /* ===== MINI STAT CARDS NO RESUMO ===== */
+  .mini-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  .mini-stat {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 12px 10px;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 8px 18px -8px rgba(0,0,0,0.3), inset 0 1px 0 var(--highlight-top);
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .mini-stat:hover { transform: translateY(-3px); }
+  .mini-stat b { display: block; font-size: 24px; font-weight: 900; }
+  .mini-stat span { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+  .mini-stat.green  { background: var(--green-soft); color: var(--green); border-color: rgba(16,185,129,0.32); }
+  .mini-stat.yellow { background: var(--yellow-soft); color: var(--yellow-text); border-color: rgba(245,158,11,0.32); }
+  .mini-stat.red    { background: var(--red-soft); color: var(--red); border-color: rgba(244,63,94,0.35); }
+
+  /* ===== TEMA CARDS EM CONFIGURAÇÕES ===== */
+  .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 520px) {
+    .theme-grid { grid-template-columns: 1fr; }
+  }
+  .theme-opt {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    cursor: pointer;
+    background: var(--surface-2);
+    text-align: left;
+    color: var(--text);
+    box-shadow: inset 0 1px 0 var(--highlight-top);
+    transition: all .2s ease;
+  }
+  .theme-opt:hover { transform: translateY(-2px); border-color: var(--border-bright); }
+  .theme-opt.active {
+    border-color: var(--brand-2);
+    background: var(--brand-soft);
+    box-shadow: 0 10px 24px -8px var(--brand-glow), inset 0 1px 0 var(--highlight-top);
+  }
+
+  /* ===== MODAL & TOAST 3D ===== */
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(3, 8, 20, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .modal {
+    background: var(--surface-solid);
+    border: 1px solid var(--border-bright);
+    border-top: 3px solid var(--brand-2);
+    border-radius: 24px;
+    padding: 24px;
+    max-width: 450px;
+    width: 100%;
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.6), 0 0 36px -10px var(--brand-glow);
+    animation: tabEnter .22s ease;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 96px;
+    transform: translateX(-50%);
+    z-index: 110;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #f8fafc;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 14px 32px rgba(0,0,0,0.45), 0 0 20px -4px rgba(6, 182, 212, 0.55);
+    white-space: nowrap;
+    max-width: 92vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .disclaimer {
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .exonos-footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.8;
+  }
+  .exonos-footer span {
+    background: var(--brand-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  @media print {
+    .scene-3d, header.app-header, nav.desktop-nav, nav.mobile-nav, .no-print { display: none !important; }
+    body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+    .card { box-shadow: none !important; background: #fff !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CENÁRIO ESPACIAL 3D BIOLUMINESCENTE -->
+<div class="scene-3d" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="scene-grid"></div>
+</div>
+
+<!-- CABEÇALHO 100% FIXO — LOGO 3D COM PULSO VITAL PASSANDO EM 3D À ESQUERDA -->
+<header class="app-header" id="appHeader">
+  <div class="header-inner">
+    <div class="brand-left" onclick="goTab('resumo')" data-i18n-title="backToSummary" title="Voltar ao Resumo Diário">
+      <div class="logo-3d-stage">
+        <div class="logo-3d">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="vitalLineGrad" gradientUnits="userSpaceOnUse" x1="4" y1="35" x2="60" y2="35">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="50%" stop-color="#22d3ee"/>
+                <stop offset="100%" stop-color="#a78bfa"/>
+              </linearGradient>
+              <linearGradient id="vitalFrameGrad" gradientUnits="userSpaceOnUse" x1="12" y1="14" x2="52" y2="52">
+                <stop offset="0%" stop-color="#34d399"/>
+                <stop offset="55%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+              <radialGradient id="vitalOrbGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+                <stop offset="40%" stop-color="#67e8f9" stop-opacity="0.95"/>
+                <stop offset="75%" stop-color="#10b981" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+              </radialGradient>
+              <path id="vitalMotionPath" d="M 4 35 L 17 35 L 22 14 L 29 50 L 36 22 L 41 35 L 60 35"/>
+            </defs>
+
+            <g class="vital-grid-bg">
+              <line x1="8" y1="20" x2="56" y2="20"/>
+              <line x1="8" y1="35" x2="56" y2="35"/>
+              <line x1="8" y1="50" x2="56" y2="50"/>
+              <line x1="20" y1="10" x2="20" y2="54"/>
+              <line x1="32" y1="10" x2="32" y2="54"/>
+              <line x1="44" y1="10" x2="44" y2="54"/>
+            </g>
+
+            <path class="vital-v-depth" transform="translate(0, 2.5)" d="M 13 15 L 32 51 L 51 15"/>
+            <path class="vital-v-frame" d="M 13 15 L 32 51 L 51 15"/>
+            <path class="vital-ghost" d="M 4 35 L 17 35 L 22 14 L 29 50 L 36 22 L 41 35 L 60 35"/>
+            <path class="vital-shadow-3d" pathLength="100" transform="translate(0, 5.5)" d="M 4 35 L 17 35 L 22 14 L 29 50 L 36 22 L 41 35 L 60 35"/>
+            <path class="vital-extrude-3d" pathLength="100" transform="translate(0, 2.1)" d="M 4 35 L 17 35 L 22 14 L 29 50 L 36 22 L 41 35 L 60 35"/>
+            <path class="vital-wave-3d" pathLength="100" d="M 4 35 L 17 35 L 22 14 L 29 50 L 36 22 L 41 35 L 60 35"/>
+            <path class="vital-core-3d" pathLength="100" transform="translate(0, -0.7)" d="M 4 35 L 17 35 L 22 14 L 29 50 L 36 22 L 41 35 L 60 35"/>
+
+            <circle r="3.4" fill="rgba(0,0,0,0.65)" transform="translate(0, 5.5)">
+              <animateMotion dur="1.85s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear">
+                <mpath href="#vitalMotionPath"/>
+              </animateMotion>
+            </circle>
+
+            <g>
+              <circle r="7.5" fill="url(#vitalOrbGlow)"/>
+              <circle r="2.6" fill="#ffffff"/>
+              <animateMotion dur="1.85s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear">
+                <mpath href="#vitalMotionPath"/>
+              </animateMotion>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="brand-copy">
+        <span class="brand-title">Vitalis</span>
+        <span class="brand-exonos"><span class="by-tag">by</span> EXONOS • Beyond the code</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="hdr-btn icon-only" id="themeToggle" onclick="toggleTheme()" aria-label="Theme">☀️</button>
+    </div>
+  </div>
+</header>
+
+<!-- NAVEGAÇÃO DESKTOP 3D -->
+<nav class="desktop-nav">
+  <button class="nav-btn active" data-tab="resumo" onclick="goTab('resumo')">🏠 <span data-i18n="navSummary">Resumo</span></button>
+  <button class="nav-btn" data-tab="agua" onclick="goTab('agua')">💧 <span data-i18n="navWater">Água</span></button>
+  <button class="nav-btn" data-tab="medidas" onclick="goTab('medidas')">📏 <span data-i18n="navMeasures">Medidas</span></button>
+  <button class="nav-btn" data-tab="treinos" onclick="goTab('treinos')">🏋️ <span data-i18n="navWorkouts">Treinos</span></button>
+  <button class="nav-btn" data-tab="exames" onclick="goTab('exames')">🩸 <span data-i18n="navExams">Exames</span></button>
+  <button class="nav-btn" data-tab="config" onclick="goTab('config')">⚙️ <span data-i18n="navSettings">Configurações</span></button>
+</nav>
+
+<main class="wrapper">
+
+  <!-- ================= ABA 1: RESUMO ================= -->
+  <section id="tab-resumo" class="tab-sec">
+    <h1 class="section-title" data-i18n="dailySummaryTitle">Resumo Diário</h1>
+
+    <div class="card hero-user tilt-card">
+      <svg class="hero-wave-bg" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 40 L120 40 L145 14 L168 54 L192 26 L212 40 L370 40 L395 16 L418 52 L442 28 L460 40 L600 40" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+      </svg>
+      <div style="position:relative;z-index:2;">
+        <div class="hello" data-i18n="heroSubtitle">Vitalis • Acompanhante de Saúde</div>
+        <div class="uname" id="r-name">Bem-vindo ao Vitalis</div>
+        <div class="uage" id="r-age">Configure seus dados na aba Configurações</div>
+      </div>
+      <div class="clock-box">
+        <div class="clock-time" id="live-time">--:--:--</div>
+        <div class="clock-date" id="live-date">--</div>
+      </div>
+    </div>
+
+    <div class="card accent-cyan tilt-card">
+      <div class="card-head">
+        <h2 class="card-title">💧 <span data-i18n="todayHydration">Hidratação de Hoje</span></h2>
+        <button class="btn ghost sm" onclick="goTab('agua')" data-i18n="openWaterBtn">Abrir Água →</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+        <div><b style="font-size:26px;font-weight:900;" id="r-water-val">0 ml</b> <span class="muted" id="r-water-goal">/ --</span></div>
+        <span class="pill brand" id="r-water-pct">0%</span>
+      </div>
+      <div class="pbar"><div class="pbar-fill" id="r-water-bar" style="width:0%"></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+        <span class="small" id="r-water-note"></span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn sm" onclick="addWater(250)">+ 250 ml</button>
+          <button class="btn soft sm" onclick="addWater(500)">+ 500 ml</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card accent-violet tilt-card">
+      <div class="card-head">
+        <h2 class="card-title">📏 <span data-i18n="measuresBmiTitle">Medidas &amp; IMC</span></h2>
+        <button class="btn ghost sm" onclick="goTab('medidas')" data-i18n="openMeasuresBtn">Abrir Medidas →</button>
+      </div>
+      <div id="r-bmi-box"></div>
+    </div>
+
+    <div class="card accent-emerald tilt-card">
+      <div class="card-head">
+        <h2 class="card-title">🏋️ <span data-i18n="todayWorkoutTitle">Treino de Hoje</span></h2>
+        <button class="btn ghost sm" onclick="goTab('treinos')" data-i18n="openWorkoutsBtn">Abrir Treinos →</button>
+      </div>
+      <div id="r-workout-box"></div>
+    </div>
+
+    <div class="card accent-coral tilt-card">
+      <div class="card-head">
+        <h2 class="card-title">🩸 <span data-i18n="examResultsTitle">Resultado dos Exames</span></h2>
+        <button class="btn ghost sm" onclick="goTab('exames')" data-i18n="openExamsBtn">Abrir Exames →</button>
+      </div>
+      <div id="r-exams-box"></div>
+    </div>
+  </section>
+
+  <!-- ================= ABA 2: ÁGUA ================= -->
+  <section id="tab-agua" class="tab-sec hidden">
+    <h1 class="section-title">💧 <span data-i18n="hydrationTitle">Hidratação</span></h1>
+
+    <div class="card accent-cyan tilt-card">
+      <div class="water-hero">
+        <div class="ring-wrap" id="water-ring-wrap">
+          <svg viewBox="0 0 168 168">
+            <defs>
+              <linearGradient id="waterRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="55%" stop-color="#06b6d4"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="84" cy="84" r="68"></circle>
+            <circle class="ring-fg" id="water-ring" cx="84" cy="84" r="68" stroke-dasharray="427.25" stroke-dashoffset="427.25"></circle>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-ml" id="w-total">0 ml</div>
+            <div class="ring-pct" id="w-pct">0%</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:17px;font-weight:800;" id="w-goal-title">--</div>
+          <div class="small" id="w-goal-desc" style="margin-top:4px;"></div>
+          <div class="quick-row">
+            <button class="btn sm" onclick="addWater(100)">+ 100 ml</button>
+            <button class="btn" onclick="addWater(250)">+ 250 ml</button>
+            <button class="btn" onclick="addWater(500)">+ 500 ml</button>
+            <button class="btn soft sm" onclick="undoWater()">↩ <span data-i18n="undoBtn">Desfazer</span></button>
+          </div>
+          <div style="display:flex;gap:8px;max-width:310px;">
+            <input type="number" id="w-custom" data-i18n-placeholder="customVolumePh" placeholder="Outro volume (ml)" min="10" max="3000" style="flex:1;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:9px 12px;font-size:14px;outline:none;">
+            <button class="btn ghost sm" onclick="addCustomWater()" data-i18n="addBtn">Adicionar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card accent-emerald">
+      <div class="card-head">
+        <h2 class="card-title">📊 <span data-i18n="last7Days">Últimos 7 dias</span></h2>
+        <span class="small" data-i18n="greenBarGoalHit">Barra verde neon = meta atingida</span>
+      </div>
+      <div class="bars-7" id="w-chart-7"></div>
+    </div>
+
+    <div class="card accent-cyan">
+      <div class="card-head">
+        <h2 class="card-title">🕒 <span data-i18n="todayLogs">Registros de Hoje</span></h2>
+        <span class="small" id="w-count-today">0</span>
+      </div>
+      <div id="w-today-list"></div>
+    </div>
+
+    <div class="card accent-violet">
+      <div class="card-head">
+        <h2 class="card-title">🔔 <span data-i18n="waterRemindersTitle">Lembretes e Notificações de Água</span></h2>
+        <span class="pill neutral" id="rem-status-pill">--</span>
+      </div>
+      <p class="muted" style="margin-top:0;" data-i18n="waterRemindersDesc">Configure alertas na tela e notificações no celular para lembrar de beber água ao longo do dia.</p>
+
+      <div class="switch-row">
+        <div>
+          <b data-i18n="enableAutoReminders">Ativar lembretes automáticos</b>
+          <div class="small" data-i18n="enableAutoRemindersSub">Exibe aviso em tela e notificação do dispositivo no intervalo escolhido</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="rem-enabled" onchange="saveReminderSettings()">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="switch-row">
+        <div>
+          <b data-i18n="gentleSound">Som suave ao lembrar</b>
+          <div class="small" data-i18n="gentleSoundSub">Emite um toque discreto quando o alerta disparar</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="rem-sound" onchange="saveReminderSettings()">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="form-grid" style="margin-top:14px;">
+        <div class="field">
+          <label data-i18n="reminderIntervalLbl">Intervalo entre lembretes</label>
+          <select id="rem-interval" onchange="saveReminderSettings()">
+            <option value="30" data-i18n="every30m">A cada 30 minutos</option>
+            <option value="45" data-i18n="every45m">A cada 45 minutos</option>
+            <option value="60" data-i18n="every60m">A cada 1 hora</option>
+            <option value="90" data-i18n="every90m">A cada 1h 30min</option>
+            <option value="120" data-i18n="every120m">A cada 2 horas</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-i18n="startTimeLbl">Horário de início</label>
+          <input type="time" id="rem-start" value="08:00" onchange="saveReminderSettings()">
+        </div>
+        <div class="field">
+          <label data-i18n="endTimeLbl">Horário de término</label>
+          <input type="time" id="rem-end" value="22:00" onchange="saveReminderSettings()">
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center;">
+        <button class="btn ghost sm" onclick="requestNotifPermission()">📲 <span data-i18n="allowNotifBtn">Permitir notificações no celular</span></button>
+        <button class="btn sm" onclick="triggerWaterReminder(true)">🔔 <span data-i18n="testNotifBtn">Testar notificação agora</span></button>
+        <span class="small" id="rem-next-info"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABA 3: MEDIDAS ================= -->
+  <section id="tab-medidas" class="tab-sec hidden">
+    <h1 class="section-title">📏 <span data-i18n="measuresPageTitle">Medidas &amp; Análise Corporal</span></h1>
+
+    <div class="card accent-violet tilt-card">
+      <div class="card-head">
+        <h2 class="card-title">🧬 <span data-i18n="autoBodyAnalysis">Análise Corporal Automática</span></h2>
+        <button class="btn ghost sm" onclick="goTab('treinos')" data-i18n="viewWorkoutPlanBtn">Ver plano de treinos →</button>
+      </div>
+      <div id="m-bmi-box"></div>
+    </div>
+
+    <div class="card accent-cyan">
+      <div class="card-head">
+        <h2 class="card-title">➕ <span data-i18n="logWeightMeasures">Registrar Peso e Medidas (% de Gordura)</span></h2>
+        <span class="small" data-i18n="usNavyMethod">Método da Marinha dos EUA</span>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label data-i18n="dateLbl">Data</label>
+          <input type="date" id="m-date">
+        </div>
+        <div class="field">
+          <label data-i18n="weightKgLbl">Peso (kg)</label>
+          <input type="number" step="0.1" id="m-weight" placeholder="82.5">
+        </div>
+        <div class="field">
+          <label data-i18n="neckCmLbl">Pescoço (cm)</label>
+          <input type="number" step="0.1" id="m-neck" placeholder="39.0">
+        </div>
+        <div class="field">
+          <label data-i18n="waistCmLbl">Cintura / Abdômen (cm)</label>
+          <input type="number" step="0.1" id="m-waist" placeholder="94.0">
+        </div>
+        <div class="field" id="m-hip-wrap">
+          <label data-i18n="hipCmLbl">Quadril (cm) — Feminino</label>
+          <input type="number" step="0.1" id="m-hip" placeholder="102.0">
+        </div>
+      </div>
+      <div id="m-live-preview" class="kpi-grid" style="margin-top:12px;"></div>
+      <div style="margin-top:14px;">
+        <button class="btn" onclick="saveMeasurement()" data-i18n="saveMeasureBtn">Salvar medição</button>
+      </div>
+    </div>
+
+    <div class="card accent-emerald">
+      <div class="card-head">
+        <h2 class="card-title">📈 <span data-i18n="measureHistoryTitle">Histórico de Medições</span></h2>
+        <span class="small" id="m-hist-count">0</span>
+      </div>
+      <div id="m-history"></div>
+    </div>
+  </section>
+
+  <!-- ================= ABA 4: TREINOS ================= -->
+  <section id="tab-treinos" class="tab-sec hidden">
+    <h1 class="section-title">🏋️ <span data-i18n="workoutsPageTitle">Treinos</span></h1>
+
+    <div class="card accent-violet tilt-card">
+      <div class="card-head">
+        <h2 class="card-title">📊 <span data-i18n="yourBmiPanel">Seu Painel de IMC</span></h2>
+        <button class="btn ghost sm" onclick="goTab('config')" data-i18n="updateWeightHeightBtn">Atualizar peso/altura</button>
+      </div>
+      <div id="t-bmi-box"></div>
+    </div>
+
+    <div class="card accent-emerald tilt-card">
+      <div class="card-head">
+        <h2 class="card-title">🎯 <span data-i18n="suggestedProtocol">Protocolo Sugerido para o seu Perfil</span></h2>
+        <span class="pill brand" id="t-plan-tag">--</span>
+      </div>
+      <div id="t-plan-box"></div>
+    </div>
+
+    <div class="card accent-cyan">
+      <div class="card-head">
+        <h2 class="card-title">➕ <span data-i18n="logWorkoutTitle">Registrar Treino</span></h2>
+        <span class="small" data-i18n="workoutBonusNote">Treinar soma +500 ml na meta de água do dia</span>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label data-i18n="modalityLbl">Modalidade</label>
+          <select id="t-type">
+            <option value="Caminhada" data-i18n="wtWalk">Caminhada</option>
+            <option value="Musculação" data-i18n="wtStrength">Musculação</option>
+            <option value="Corrida" data-i18n="wtRun">Corrida</option>
+            <option value="Ciclismo" data-i18n="wtCycling">Ciclismo</option>
+            <option value="Natação / Hidroginástica" data-i18n="wtSwim">Natação / Hidroginástica</option>
+            <option value="HIIT / Funcional" data-i18n="wtHiit">HIIT / Funcional</option>
+            <option value="Alongamento / Yoga" data-i18n="wtYoga">Alongamento / Yoga</option>
+            <option value="Outro" data-i18n="wtOther">Outro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-i18n="durationMinLbl">Duração (minutos)</label>
+          <input type="number" id="t-dur" value="35" min="5" max="300">
+        </div>
+        <div class="field">
+          <label><span data-i18n="rpeLbl">Esforço percebido</span> (RPE: <b id="t-rpe-val">6</b>/10)</label>
+          <input type="range" id="t-rpe" min="1" max="10" value="6" oninput="$('t-rpe-val').textContent=this.value">
+        </div>
+        <div class="field">
+          <label data-i18n="dateLbl">Data</label>
+          <input type="date" id="t-date">
+        </div>
+      </div>
+      <div class="field" style="margin-top:10px;">
+        <label data-i18n="notesOptLbl">Observações (opcional)</label>
+        <input type="text" id="t-notes" data-i18n-placeholder="workoutNotesPh" placeholder="Como você se sentiu, carga, distância...">
+      </div>
+      <div style="margin-top:14px;">
+        <button class="btn" onclick="saveWorkout()" data-i18n="saveWorkoutBtn">Registrar treino</button>
+      </div>
+    </div>
+
+    <div class="card accent-amber">
+      <div class="card-head">
+        <h2 class="card-title">📅 <span data-i18n="workoutHistoryTitle">Histórico de Treinos</span></h2>
+        <span class="pill green" id="t-week-count">0</span>
+      </div>
+      <div id="t-history"></div>
+    </div>
+  </section>
+
+  <!-- ================= ABA 5: EXAMES ================= -->
+  <section id="tab-exames" class="tab-sec hidden">
+    <div class="section-title">
+      <span>🩸 <span data-i18n="bloodExamsTitle">Exames de Sangue</span></span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+        <button class="btn sm" onclick="$('pdf-file').click()">📄 <span data-i18n="importPdfBtn">Importar PDF</span></button>
+        <input type="file" id="pdf-file" accept="application/pdf" hidden>
+        <button class="btn ghost sm" onclick="openManualExamModal()" data-i18n="addMarkerBtn">+ Adicionar marcador</button>
+        <button class="btn soft sm" onclick="loadSampleExam()" data-i18n="useSampleBtn">Usar exemplo</button>
+        <button class="btn soft sm" onclick="window.print()">🖨️ <span data-i18n="printPdfBtn">Imprimir / PDF</span></button>
+      </div>
+    </div>
+
+    <div id="pdf-msg" class="small" style="margin-bottom:10px;min-height:18px;"></div>
+
+    <div id="exam-empty" class="card accent-coral" style="text-align:center;padding:38px 20px;">
+      <div style="font-size:46px;margin-bottom:8px;">🧬</div>
+      <h3 style="margin:0 0 6px;" data-i18n="noExamYetTitle">Nenhum exame importado ainda</h3>
+      <p class="muted" style="max-width:470px;margin:0 auto 18px;" data-i18n="noExamYetDesc">
+        Importe o PDF do seu laboratório para o Vitalis identificar seus dados, classificar automaticamente em Normal, Atenção e Em alerta e organizar por categoria.
+      </p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn" onclick="$('pdf-file').click()" data-i18n="importExamPdfBtn">Importar exame em PDF</button>
+        <button class="btn ghost" onclick="loadSampleExam()" data-i18n="testSampleDataBtn">Testar com dados de exemplo</button>
+      </div>
+    </div>
+
+    <div id="exam-content" class="hidden">
+      <div class="card accent-cyan">
+        <div class="patient-bar">
+          <div><div class="lbl" data-i18n="fullNameLbl">Nome completo</div><div class="v" id="ep-name">-</div></div>
+          <div><div class="lbl" data-i18n="birthDateLbl">Data de nascimento</div><div class="v" id="ep-birth">-</div></div>
+          <div><div class="lbl" data-i18n="sexLbl">Sexo</div><div class="v" id="ep-sex">-</div></div>
+          <div><div class="lbl" data-i18n="examDateLbl">Data do exame</div><div class="v" id="ep-date">-</div></div>
+        </div>
+      </div>
+
+      <div class="exam-panel">
+        <div class="ecol green"><h3><span data-i18n="statusNormal">Normal</span> <b id="en-green">0</b></h3><div class="chips" id="el-green"></div></div>
+        <div class="ecol yellow"><h3><span data-i18n="statusAttention">Atenção</span> <b id="en-yellow">0</b></h3><div class="chips" id="el-yellow"></div></div>
+        <div class="ecol red"><h3><span data-i18n="statusAlert">Em alerta</span> <b id="en-red">0</b></h3><div class="chips" id="el-red"></div></div>
+      </div>
+
+      <div class="card accent-violet" id="exam-chart-box"></div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:16px 0 12px;" class="no-print">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn sm" id="f-all" onclick="setExamFilter('all')" data-i18n="filterAll">Todos</button>
+          <button class="btn soft sm" id="f-red" onclick="setExamFilter('red')" data-i18n="statusAlert">Em alerta</button>
+          <button class="btn soft sm" id="f-yellow" onclick="setExamFilter('yellow')" data-i18n="statusAttention">Atenção</button>
+          <button class="btn soft sm" id="f-green" onclick="setExamFilter('green')" data-i18n="statusNormal">Normal</button>
+        </div>
+        <span class="small" data-i18n="labRefBandNote">Faixa ciano = referência do laboratório</span>
+      </div>
+
+      <div id="exam-categories"></div>
+    </div>
+
+    <div class="disclaimer" data-i18n="medicalDisclaimer">
+      Os alertas são orientativos e não substituem a avaliação médica. A interpretação clínica cabe ao profissional de saúde.
+    </div>
+  </section>
+
+  <!-- ================= ABA 6: CONFIGURAÇÕES ================= -->
+  <section id="tab-config" class="tab-sec hidden">
+    <h1 class="section-title">⚙️ <span data-i18n="settingsPageTitle">Configurações</span></h1>
+
+    <!-- 1. DADOS PESSOAIS (PRIMEIRO QUADRO) -->
+    <div class="card accent-emerald">
+      <div class="card-head">
+        <h2 class="card-title">👤 <span data-i18n="personalDataTitle">Seus Dados Pessoais</span></h2>
+        <span class="pill brand" id="cfg-age-pill">--</span>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label data-i18n="fullNameLbl">Nome completo</label>
+          <input type="text" id="cfg-name" data-i18n-placeholder="enterNamePh" placeholder="Digite seu nome">
+        </div>
+        <div class="field">
+          <label data-i18n="birthDateLbl">Data de nascimento</label>
+          <input type="date" id="cfg-birth" oninput="updateLiveAgeBadge()">
+        </div>
+        <div class="field">
+          <label data-i18n="bioSexLbl">Sexo biológico (para fórmulas de % gordura)</label>
+          <select id="cfg-sex">
+            <option value="" data-i18n="selectOpt">Selecione...</option>
+            <option value="Masculino" data-i18n="sexMale">Masculino</option>
+            <option value="Feminino" data-i18n="sexFemale">Feminino</option>
+          </select>
+        </div>
+        <div class="field">
+          <label data-i18n="currentWeightLbl">Peso corporal atual (kg)</label>
+          <input type="number" step="0.1" id="cfg-weight" placeholder="85.0">
+        </div>
+        <div class="field">
+          <label data-i18n="heightCmLbl">Altura (cm)</label>
+          <input type="number" step="1" id="cfg-height" placeholder="175">
+        </div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <button class="btn" onclick="saveProfile()" data-i18n="saveProfileBtn">Salvar perfil</button>
+        <span class="small" data-i18n="profileAutoCalcNote">Peso e altura atualizam automaticamente seu IMC, meta de água e plano de treinos.</span>
+      </div>
+    </div>
+
+    <!-- 2. IDIOMA DO APLICATIVO (QUADRO COMPACTO COM LIST BOX) -->
+    <div class="card accent-cyan">
+      <div class="card-head" style="margin-bottom:0;">
+        <h2 class="card-title">🌐 <span data-i18n="languageTitle">Idioma do Aplicativo</span></h2>
+        <div class="field" style="min-width:175px;">
+          <select id="cfg-lang-select" onchange="setLanguage(this.value)" aria-label="Idioma">
+            <option value="pt">🇧🇷 Português</option>
+            <option value="en">🇺🇸 English</option>
+            <option value="es">🇪🇸 Español</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. EXPERIÊNCIA VISUAL 3D -->
+    <div class="card accent-violet">
+      <div class="card-head">
+        <h2 class="card-title">✨ <span data-i18n="visualExpTitle">Experiência Visual 3D</span></h2>
+        <span class="pill brand">EXONOS Engine</span>
+      </div>
+      <div class="theme-grid">
+        <button class="theme-opt" id="opt-dark" onclick="setTheme('dark')">
+          <div style="font-size:24px;">🌌</div>
+          <div style="font-weight:800;margin-top:5px;">Cyber Vital 3D</div>
+          <div class="small" data-i18n="themeDarkDesc">Escuro espacial bioluminescente com grade 3D e neon</div>
+        </button>
+        <button class="theme-opt" id="opt-light" onclick="setTheme('light')">
+          <div style="font-size:24px;">💎</div>
+          <div style="font-weight:800;margin-top:5px;">Bio-Crystal 3D</div>
+          <div class="small" data-i18n="themeLightDesc">Claro holográfico cristalino com profundidade 3D</div>
+        </button>
+      </div>
+
+      <div class="switch-row" style="margin-top:14px;">
+        <div>
+          <b data-i18n="fx3dTitle">Efeitos 3D Avançados (Tilt &amp; Animações)</b>
+          <div class="small" data-i18n="fx3dDesc">Inclinação 3D interativa nos cartões e cenário espacial animado</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="cfg-fx3d" checked onchange="toggleFx3d()">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- GERENCIAMENTO DE DADOS -->
+    <div class="card accent-amber">
+      <div class="card-head">
+        <h2 class="card-title">🗂️ <span data-i18n="dataMgmtTitle">Gerenciamento de Dados</span></h2>
+      </div>
+      <p class="muted" style="margin-top:0;" data-i18n="dataMgmtDesc">Seus dados ficam salvos localmente no navegador deste dispositivo.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn ghost sm" onclick="exportBackup()">⬇️ <span data-i18n="exportBackupBtn">Exportar backup</span></button>
+        <button class="btn ghost sm" onclick="$('import-backup-file').click()">⬆️ <span data-i18n="restoreBackupBtn">Importar backup</span></button>
+        <input type="file" id="import-backup-file" accept=".json,application/json" hidden onchange="importBackup(event)">
+        <button class="btn ghost sm" onclick="window.print()">🖨️ <span data-i18n="exportMedSummaryBtn">Exportar Resumo Médico</span></button>
+        <button class="btn danger sm" onclick="openResetModal()">🗑️ <span data-i18n="resetAllBtn">Zerar tudo (começar do zero)</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="exonos-footer">
+    VITALIS • <span>BY EXONOS — BEYOND THE CODE</span>
+  </div>
+</main>
+
+<!-- NAVEGAÇÃO MOBILE FLUTUANTE 3D -->
+<nav class="mobile-nav">
+  <button class="mnav-btn active" data-tab="resumo" onclick="goTab('resumo')"><span class="ico">🏠</span><span data-i18n="mNavSummary">Resumo</span></button>
+  <button class="mnav-btn" data-tab="agua" onclick="goTab('agua')"><span class="ico">💧</span><span data-i18n="mNavWater">Água</span></button>
+  <button class="mnav-btn" data-tab="medidas" onclick="goTab('medidas')"><span class="ico">📏</span><span data-i18n="mNavMeasures">Medidas</span></button>
+  <button class="mnav-btn" data-tab="treinos" onclick="goTab('treinos')"><span class="ico">🏋️</span><span data-i18n="mNavWorkouts">Treinos</span></button>
+  <button class="mnav-btn" data-tab="exames" onclick="goTab('exames')"><span class="ico">🩸</span><span data-i18n="mNavExams">Exames</span></button>
+  <button class="mnav-btn" data-tab="config" onclick="goTab('config')"><span class="ico">⚙️</span><span data-i18n="mNavConfig">Config</span></button>
+</nav>
+
+<!-- MODAL: ALERTA DE ÁGUA EM TELA -->
+<div id="water-alert-modal" class="modal-bg hidden">
+  <div class="modal" style="text-align:center;">
+    <div style="font-size:50px;margin-bottom:8px;">💧</div>
+    <h2 style="margin:0 0 6px;" data-i18n="waterModalTitle">Hora de beber água!</h2>
+    <p class="muted" id="water-alert-desc" style="margin:0 0 18px;"></p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;">
+      <button class="btn" onclick="ackWaterReminder(250)">+ 250 ml</button>
+      <button class="btn" onclick="ackWaterReminder(500)">+ 500 ml</button>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;">
+      <button class="btn soft sm" onclick="snoozeWaterReminder()">⏰ <span data-i18n="snooze15Btn">Adiar 15 min</span></button>
+      <button class="btn ghost sm" onclick="closeWaterReminderModal()" data-i18n="closeBtn">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CONFIRMAR ZERAR TUDO -->
+<div id="reset-modal" class="modal-bg hidden">
+  <div class="modal">
+    <h2 style="margin:0 0 8px;color:var(--red);" data-i18n="resetModalTitle">Zerar todas as informações?</h2>
+    <p class="muted" style="margin:0 0 18px;" data-i18n="resetModalDesc">
+      Esta ação vai apagar todos os dados do aplicativo (perfil, hidratação, medidas, treinos, lembretes e exames) e deixar o Vitalis completamente em branco para você começar do zero.
+    </p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn soft" onclick="$('reset-modal').classList.add('hidden')" data-i18n="cancelBtn">Cancelar</button>
+      <button class="btn danger" onclick="confirmFullReset()" data-i18n="confirmResetBtn">Sim, zerar tudo</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ADICIONAR MARCADOR MANUAL -->
+<div id="manual-exam-modal" class="modal-bg hidden">
+  <div class="modal">
+    <h2 style="margin:0 0 12px;" data-i18n="addMarkerModalTitle">Adicionar Marcador</h2>
+    <div class="form-grid" style="grid-template-columns:1fr;">
+      <div class="field"><label data-i18n="examNameLbl">Nome do exame</label><input id="me-name" data-i18n-placeholder="examNamePh" placeholder="Ex: Glicose, LDL-Colesterol, TSH"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="field"><label data-i18n="valueLbl">Valor</label><input type="number" step="0.01" id="me-val" placeholder="108"></div>
+        <div class="field"><label data-i18n="unitLbl">Unidade</label><input id="me-unit" placeholder="mg/dL"></div>
+      </div>
+      <div class="field"><label data-i18n="refValueLbl">Valor de referência (como no laudo)</label><input id="me-ref" data-i18n-placeholder="refValuePh" placeholder="Ex: 70 a 99 ou menor que 100"></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+      <button class="btn soft" onclick="$('manual-exam-modal').classList.add('hidden')" data-i18n="cancelBtn">Cancelar</button>
+      <button class="btn" onclick="saveManualBiomarker()" data-i18n="addBtn">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const STORAGE_KEY = "vitalis:app:v3";
+const $ = id => document.getElementById(id);
+const CATS = ["Lipídios", "Glicemia", "Tireoide", "Metabolismo", "Hemograma", "Fígado", "Rins", "Vitaminas e Minerais", "Hormônios", "Outros"];
+
+/* ================= INTERNACIONALIZAÇÃO (PT / EN / ES) ================= */
+const I18N = {
+  pt: {
+    locale: "pt-BR",
+    langName: "Português",
+    backToSummary: "Voltar ao Resumo Diário",
+    navSummary: "Resumo", navWater: "Água", navMeasures: "Medidas", navWorkouts: "Treinos", navExams: "Exames", navSettings: "Configurações",
+    mNavSummary: "Resumo", mNavWater: "Água", mNavMeasures: "Medidas", mNavWorkouts: "Treinos", mNavExams: "Exames", mNavConfig: "Config",
+    dailySummaryTitle: "Resumo Diário",
+    heroSubtitle: "Vitalis • Acompanhante de Saúde",
+    defaultUserName: "Seu Nome (configure em Configurações)",
+    defaultUserAge: "Adicione sua data de nascimento em Configurações",
+    ageLabel: "Idade: {age}",
+    ageFormat: "{y} anos, {m} meses e {d} dias",
+    ageNotCalc: "Idade não calculada",
+    todayHydration: "Hidratação de Hoje",
+    openWaterBtn: "Abrir Água →",
+    measuresBmiTitle: "Medidas & IMC",
+    openMeasuresBtn: "Abrir Medidas →",
+    todayWorkoutTitle: "Treino de Hoje",
+    openWorkoutsBtn: "Abrir Treinos →",
+    examResultsTitle: "Resultado dos Exames",
+    openExamsBtn: "Abrir Exames →",
+    hydrationTitle: "Hidratação",
+    undoBtn: "Desfazer",
+    customVolumePh: "Outro volume (ml)",
+    addBtn: "Adicionar",
+    last7Days: "Últimos 7 dias",
+    greenBarGoalHit: "Barra verde neon = meta atingida",
+    todayLogs: "Registros de Hoje",
+    recordsCount: "{n} registro(s)",
+    noWaterToday: "Nenhum copo registrado hoje ainda.",
+    atTime: "às {t}",
+    removeTitle: "Remover",
+    pctOfGoal: "{p}% da meta",
+    dailyGoalTitle: "Meta diária: {g} ml",
+    waterGoalDescTrained: "Base {b} ml + 500 ml de bônus pelo treino de hoje.",
+    waterGoalDescWeight: "Base de 35 ml × {w} kg. Treinar hoje soma +500 ml.",
+    waterGoalDescDefault: "Meta padrão de 2.000 ml. Informe seu peso em Configurações para cálculo personalizado.",
+    waterSummaryNoteTrained: "Inclui +500 ml de bônus pelo treino de hoje",
+    waterSummaryNoteWeight: "Meta calculada: 35 ml × {w} kg",
+    waterSummaryNoteDefault: "Meta padrão (informe seu peso para personalizar)",
+    waterRemindersTitle: "Lembretes e Notificações de Água",
+    waterRemindersDesc: "Configure alertas na tela e notificações no celular para lembrar de beber água ao longo do dia.",
+    enableAutoReminders: "Ativar lembretes automáticos",
+    enableAutoRemindersSub: "Exibe aviso em tela e notificação do dispositivo no intervalo escolhido",
+    gentleSound: "Som suave ao lembrar",
+    gentleSoundSub: "Emite um toque discreto quando o alerta disparar",
+    reminderIntervalLbl: "Intervalo entre lembretes",
+    every30m: "A cada 30 minutos", every45m: "A cada 45 minutos", every60m: "A cada 1 hora", every90m: "A cada 1h 30min", every120m: "A cada 2 horas",
+    startTimeLbl: "Horário de início", endTimeLbl: "Horário de término",
+    allowNotifBtn: "Permitir notificações no celular",
+    testNotifBtn: "Testar notificação agora",
+    remActive: "Ativo ({m} min)", remOff: "Desativado",
+    remWindow: "Ativo entre {s} e {e}",
+    measuresPageTitle: "Medidas & Análise Corporal",
+    autoBodyAnalysis: "Análise Corporal Automática",
+    viewWorkoutPlanBtn: "Ver plano de treinos →",
+    logWeightMeasures: "Registrar Peso e Medidas (% de Gordura)",
+    usNavyMethod: "Método da Marinha dos EUA",
+    dateLbl: "Data", weightKgLbl: "Peso (kg)", neckCmLbl: "Pescoço (cm)", waistCmLbl: "Cintura / Abdômen (cm)", hipCmLbl: "Quadril (cm) — Feminino",
+    saveMeasureBtn: "Salvar medição",
+    measureHistoryTitle: "Histórico de Medições",
+    noMeasuresYet: "Nenhuma medição registrada ainda.",
+    bmiMissingMsg: "Informe seu <b>peso</b> e <b>altura</b> na aba Configurações para calcular automaticamente o IMC, faixa de peso ideal e meta diária de água.",
+    fillSettingsBtn: "Preencher em Configurações",
+    bmiUnder: "Abaixo do peso", bmiUnderTip: "Priorize fortalecimento muscular e aporte calórico orientado.",
+    bmiNormal: "Peso adequado", bmiNormalTip: "Excelente faixa! Mantenha constância em força e cardio.",
+    bmiOver: "Sobrepeso", bmiOverTip: "Combine caminhadas/cardio moderado com musculação 3x na semana.",
+    bmiOb1: "Obesidade Grau I", bmiOb1Tip: "Foque em exercícios de baixo impacto (caminhada, bike, musculação leve) para proteger articulações.",
+    bmiOb2: "Obesidade Grau II+", bmiOb2Tip: "Inicie com atividades de baixíssimo impacto (caminhada curta, hidroginástica) e acompanhamento médico.",
+    kpiCurWeight: "Peso atual", kpiHeight: "Altura", kpiIdealWeight: "Peso ideal estimado", kpiLastBf: "Último % Gordura",
+    bfEstLbl: "% de Gordura Estimado", fatMassLbl: "Massa Gorda", leanMassLbl: "Massa Magra", whrLbl: "Cintura / Altura",
+    bfPreviewHint: "Preencha altura (em Configurações), pescoço e cintura{hip} para ver o % de gordura em tempo real.",
+    andHip: " e quadril",
+    bodyFatTag: "{v}% gordura",
+    waistShort: "Cintura", neckShort: "Pescoço", hipShort: "Quadril",
+    workoutsPageTitle: "Treinos",
+    yourBmiPanel: "Seu Painel de IMC",
+    updateWeightHeightBtn: "Atualizar peso/altura",
+    suggestedProtocol: "Protocolo Sugerido para o seu Perfil",
+    basedOnBmi: "Baseado no IMC",
+    yearsOld: "{y} anos",
+    logWorkoutTitle: "Registrar Treino",
+    workoutBonusNote: "Treinar soma +500 ml na meta de água do dia",
+    modalityLbl: "Modalidade",
+    wtWalk: "Caminhada", wtStrength: "Musculação", wtRun: "Corrida", wtCycling: "Ciclismo",
+    wtSwim: "Natação / Hidroginástica", wtHiit: "HIIT / Funcional", wtYoga: "Alongamento / Yoga", wtOther: "Outro",
+    durationMinLbl: "Duração (minutos)",
+    rpeLbl: "Esforço percebido",
+    notesOptLbl: "Observações (opcional)",
+    workoutNotesPh: "Como você se sentiu, carga, distância...",
+    saveWorkoutBtn: "Registrar treino",
+    workoutHistoryTitle: "Histórico de Treinos",
+    last7DaysCount: "{n} nos últimos 7 dias",
+    noWorkoutsYet: "Nenhum treino registrado ainda.",
+    sugDefaultTitle: "Caminhada Leve Inicial",
+    sugDefaultDesc: "Preencha peso e altura em Configurações para um protocolo ajustado ao seu IMC. Por enquanto, começar com 25 min de caminhada já traz ótimo impacto metabólico.",
+    sugObTitle: "Caminhada de Baixo Impacto + Mobilidade",
+    sugObDesc: "Foco em proteger joelhos e tornozelos enquanto aumenta o gasto calórico e melhora sensibilidade à insulina. Evolua gradualmente para musculação 2–3x/semana.",
+    sugOverTitle: "Caminhada Rápida ou Musculação Base",
+    sugOverDesc: "A combinação de treino de força com caminhada acelerada ajuda diretamente na redução de triglicerídeos, glicemia e gordura abdominal.",
+    sugFitTitle: "Treino de Força + Cardio Moderado",
+    sugFitDesc: "Excelente faixa de IMC. Priorize ganho de massa magra e condicionamento cardiovascular constante.",
+    sugLogBtn: "✓ Registrar treino sugerido hoje ({d} min)",
+    sugMeta: "Modalidade: {m} · Esforço sugerido: {r}/10",
+    sugNoteAuto: "Treino sugerido pelo Vitalis",
+    workoutDoneToday: "✓ Treino concluído hoje",
+    workoutsIn7Days: "{n} treino(s) registrado(s) nos últimos 7 dias",
+    viewHistoryBtn: "Ver histórico",
+    pendingToday: "Pendente hoje",
+    suggestionLine: "Sugestão: {t} ({d} min)",
+    pendingWorkoutNote: "{n} treino(s) nos últimos 7 dias · Concluir soma +500 ml na água",
+    completeWorkoutTodayBtn: "✓ Concluir treino hoje",
+    bloodExamsTitle: "Exames de Sangue",
+    importPdfBtn: "Importar PDF",
+    addMarkerBtn: "+ Adicionar marcador",
+    useSampleBtn: "Usar exemplo",
+    printPdfBtn: "Imprimir / PDF",
+    noExamYetTitle: "Nenhum exame importado ainda",
+    noExamYetDesc: "Importe o PDF do seu laboratório para o Vitalis identificar seus dados, classificar automaticamente em Normal, Atenção e Em alerta e organizar por categoria.",
+    importExamPdfBtn: "Importar exame em PDF",
+    testSampleDataBtn: "Testar com dados de exemplo",
+    fullNameLbl: "Nome completo", birthDateLbl: "Data de nascimento", sexLbl: "Sexo", examDateLbl: "Data do exame",
+    notIdentified: "Não identificado", notInformedF: "Não informada", notInformedM: "Não informado",
+    statusNormal: "Normal", statusAttention: "Atenção", statusAlert: "Em alerta",
+    filterAll: "Todos",
+    labRefBandNote: "Faixa ciano = referência do laboratório",
+    byCategoryTitle: "Visão por categoria",
+    noneLbl: "Nenhum",
+    noMarkersInFilter: "Nenhum marcador neste filtro.",
+    refPrefix: "Referência: {r}",
+    refNotInformed: "não informada",
+    noExamSummaryMsg: "Nenhum exame importado ainda. Envie o PDF do seu exame para visualizar o resumo por status.",
+    priorityMarkersLbl: "Marcadores prioritários (clique para abrir):",
+    allMarkersNormal: "Todos os marcadores estão dentro da faixa de referência!",
+    medicalDisclaimer: "Os alertas são orientativos e não substituem a avaliação médica. A interpretação clínica cabe ao profissional de saúde.",
+    settingsPageTitle: "Configurações",
+    languageTitle: "Idioma do Aplicativo",
+    languageDesc: "Escolha o idioma da interface do Vitalis.",
+    personalDataTitle: "Seus Dados Pessoais",
+    enterNamePh: "Digite seu nome",
+    bioSexLbl: "Sexo biológico (para fórmulas de % gordura)",
+    selectOpt: "Selecione...", sexMale: "Masculino", sexFemale: "Feminino",
+    currentWeightLbl: "Peso corporal atual (kg)", heightCmLbl: "Altura (cm)",
+    saveProfileBtn: "Salvar perfil",
+    profileAutoCalcNote: "Peso e altura atualizam automaticamente seu IMC, meta de água e plano de treinos.",
+    visualExpTitle: "Experiência Visual 3D",
+    themeDarkDesc: "Escuro espacial bioluminescente com grade 3D e neon",
+    themeLightDesc: "Claro holográfico cristalino com profundidade 3D",
+    fx3dTitle: "Efeitos 3D Avançados (Tilt & Animações)",
+    fx3dDesc: "Inclinação 3D interativa nos cartões e cenário espacial animado",
+    dataMgmtTitle: "Gerenciamento de Dados",
+    dataMgmtDesc: "Seus dados ficam salvos localmente no navegador deste dispositivo.",
+    exportBackupBtn: "Exportar backup",
+    restoreBackupBtn: "Importar backup",
+    exportMedSummaryBtn: "Exportar Resumo Médico",
+    resetAllBtn: "Zerar tudo (começar do zero)",
+    waterModalTitle: "Hora de beber água!",
+    waterRemMsgRemaining: "Você já bebeu {t} ml hoje. Faltam {f} ml para bater sua meta de {g} ml.",
+    waterRemMsgGoalHit: "Parabéns! Você já bateu sua meta de {g} ml hoje. Continue hidratado!",
+    waterNotifTitle: "Vitalis — Hora de beber água 💧",
+    snooze15Btn: "Adiar 15 min", closeBtn: "Fechar",
+    resetModalTitle: "Zerar todas as informações?",
+    resetModalDesc: "Esta ação vai apagar todos os dados do aplicativo (perfil, hidratação, medidas, treinos, lembretes e exames) e deixar o Vitalis completamente em branco para você começar do zero.",
+    cancelBtn: "Cancelar", confirmResetBtn: "Sim, zerar tudo",
+    addMarkerModalTitle: "Adicionar Marcador",
+    examNameLbl: "Nome do exame", examNamePh: "Ex: Glicose, LDL-Colesterol, TSH",
+    valueLbl: "Valor", unitLbl: "Unidade",
+    refValueLbl: "Valor de referência (como no laudo)", refValuePh: "Ex: 70 a 99 ou menor que 100",
+    toastLangChanged: "Idioma alterado para Português!",
+    toastWaterAdded: "💧 +{ml} ml registrado!",
+    toastWaterInvalid: "Digite um volume válido em ml.",
+    toastWaterUndoEmpty: "Nenhum registro hoje para desfazer.",
+    toastWaterRemoved: "Removido {ml} ml",
+    toastNotifUnsupported: "Seu navegador não suporta notificações do sistema.",
+    toastNotifGranted: "Notificações ativadas com sucesso!",
+    toastNotifDenied: "Permissão negada. Os alertas em tela continuam funcionando.",
+    toastNotifTested: "Notificação de teste disparada!",
+    toastSnoozed: "Lembrete adiado por 15 minutos.",
+    toastFxOn: "Efeitos 3D ativados!", toastFxOff: "Efeitos 3D reduzidos.",
+    toastNeedWeight: "Informe pelo menos o peso corporal.",
+    toastMeasureSaved: "Medição salva com sucesso!",
+    toastWorkoutDoneBonus: "Treino concluído! +500 ml adicionados à meta de água hoje.",
+    toastWorkoutSaved: "Treino registrado!",
+    pdfReading: "Lendo o PDF do seu exame...",
+    pdfNoStruct: "Não encontrei valores estruturados neste PDF (pode ser um PDF escaneado como imagem). Você pode adicionar os marcadores manualmente.",
+    pdfSuccess: "Exame importado com sucesso! {n} marcadores identificados.",
+    toastPdfLoaded: "{n} marcadores lidos do PDF!",
+    pdfError: "Erro ao ler PDF: {e}",
+    toastSampleLoaded: "Exame de exemplo carregado.",
+    samplePatient: "Paciente Exemplo",
+    toastMarkerNeedFields: "Informe nome e valor do marcador.",
+    toastMarkerAdded: "Marcador adicionado!",
+    toastProfileSaved: "Perfil atualizado!",
+    toastBackupExported: "Backup exportado!",
+    toastBackupRestored: "Backup restaurado com sucesso!",
+    toastBackupInvalid: "Arquivo de backup inválido.",
+    toastJsonError: "Erro ao ler arquivo de backup.",
+    toastResetDone: "Aplicativo zerado! Pronto para começar do zero.",
+    cats: {
+      "Lipídios": "Lipídios", "Glicemia": "Glicemia", "Tireoide": "Tireoide", "Metabolismo": "Metabolismo",
+      "Hemograma": "Hemograma", "Fígado": "Fígado", "Rins": "Rins", "Vitaminas e Minerais": "Vitaminas e Minerais",
+      "Hormônios": "Hormônios", "Outros": "Outros"
+    }
+  },
+  en: {
+    locale: "en-US",
+    langName: "English",
+    backToSummary: "Back to Daily Summary",
+    navSummary: "Summary", navWater: "Water", navMeasures: "Body", navWorkouts: "Workouts", navExams: "Labs", navSettings: "Settings",
+    mNavSummary: "Home", mNavWater: "Water", mNavMeasures: "Body", mNavWorkouts: "Train", mNavExams: "Labs", mNavConfig: "Config",
+    dailySummaryTitle: "Daily Summary",
+    heroSubtitle: "Vitalis • Health Companion",
+    defaultUserName: "Your Name (set in Settings)",
+    defaultUserAge: "Add your birth date in Settings",
+    ageLabel: "Age: {age}",
+    ageFormat: "{y} yrs, {m} mos, {d} days",
+    ageNotCalc: "Age not calculated",
+    todayHydration: "Today's Hydration",
+    openWaterBtn: "Open Water →",
+    measuresBmiTitle: "Body & BMI",
+    openMeasuresBtn: "Open Body →",
+    todayWorkoutTitle: "Today's Workout",
+    openWorkoutsBtn: "Open Workouts →",
+    examResultsTitle: "Lab Results",
+    openExamsBtn: "Open Labs →",
+    hydrationTitle: "Hydration",
+    undoBtn: "Undo",
+    customVolumePh: "Custom volume (ml)",
+    addBtn: "Add",
+    last7Days: "Last 7 days",
+    greenBarGoalHit: "Neon green bar = daily goal reached",
+    todayLogs: "Today's Logs",
+    recordsCount: "{n} record(s)",
+    noWaterToday: "No water logged today yet.",
+    atTime: "at {t}",
+    removeTitle: "Remove",
+    pctOfGoal: "{p}% of goal",
+    dailyGoalTitle: "Daily goal: {g} ml",
+    waterGoalDescTrained: "Base {b} ml + 500 ml bonus from today's workout.",
+    waterGoalDescWeight: "Base 35 ml × {w} kg. Working out today adds +500 ml.",
+    waterGoalDescDefault: "Default 2,000 ml goal. Enter your weight in Settings to personalize.",
+    waterSummaryNoteTrained: "Includes +500 ml bonus from today's workout",
+    waterSummaryNoteWeight: "Calculated goal: 35 ml × {w} kg",
+    waterSummaryNoteDefault: "Default goal (enter your weight to personalize)",
+    waterRemindersTitle: "Water Reminders & Notifications",
+    waterRemindersDesc: "Set on-screen alerts and device notifications to remind you to drink water throughout the day.",
+    enableAutoReminders: "Enable automatic reminders",
+    enableAutoRemindersSub: "Shows on-screen alert and device notification at your chosen interval",
+    gentleSound: "Gentle reminder chime",
+    gentleSoundSub: "Plays a soft chime when the reminder triggers",
+    reminderIntervalLbl: "Reminder interval",
+    every30m: "Every 30 minutes", every45m: "Every 45 minutes", every60m: "Every 1 hour", every90m: "Every 1h 30min", every120m: "Every 2 hours",
+    startTimeLbl: "Start time", endTimeLbl: "End time",
+    allowNotifBtn: "Allow device notifications",
+    testNotifBtn: "Test notification now",
+    remActive: "Active ({m} min)", remOff: "Disabled",
+    remWindow: "Active between {s} and {e}",
+    measuresPageTitle: "Body Measurements & Analysis",
+    autoBodyAnalysis: "Automatic Body Analysis",
+    viewWorkoutPlanBtn: "View workout plan →",
+    logWeightMeasures: "Log Weight & Measurements (Body Fat %)",
+    usNavyMethod: "US Navy Method",
+    dateLbl: "Date", weightKgLbl: "Weight (kg)", neckCmLbl: "Neck (cm)", waistCmLbl: "Waist / Abdomen (cm)", hipCmLbl: "Hip (cm) — Female",
+    saveMeasureBtn: "Save measurement",
+    measureHistoryTitle: "Measurement History",
+    noMeasuresYet: "No measurements recorded yet.",
+    bmiMissingMsg: "Enter your <b>weight</b> and <b>height</b> in Settings to automatically calculate BMI, ideal weight range, and daily water goal.",
+    fillSettingsBtn: "Fill in Settings",
+    bmiUnder: "Underweight", bmiUnderTip: "Prioritize strength training and guided caloric intake.",
+    bmiNormal: "Healthy weight", bmiNormalTip: "Great range! Stay consistent with strength and cardio.",
+    bmiOver: "Overweight", bmiOverTip: "Combine brisk walking/moderate cardio with strength training 3x/week.",
+    bmiOb1: "Obesity Class I", bmiOb1Tip: "Focus on low-impact exercise (walking, cycling, light resistance) to protect joints.",
+    bmiOb2: "Obesity Class II+", bmiOb2Tip: "Start with very low-impact activities (short walks, water aerobics) and medical guidance.",
+    kpiCurWeight: "Current weight", kpiHeight: "Height", kpiIdealWeight: "Est. ideal weight", kpiLastBf: "Last Body Fat %",
+    bfEstLbl: "Estimated Body Fat %", fatMassLbl: "Fat Mass", leanMassLbl: "Lean Mass", whrLbl: "Waist / Height",
+    bfPreviewHint: "Enter height (in Settings), neck, and waist{hip} to see body fat % in real time.",
+    andHip: " and hip",
+    bodyFatTag: "{v}% body fat",
+    waistShort: "Waist", neckShort: "Neck", hipShort: "Hip",
+    workoutsPageTitle: "Workouts",
+    yourBmiPanel: "Your BMI Panel",
+    updateWeightHeightBtn: "Update weight/height",
+    suggestedProtocol: "Suggested Protocol for Your Profile",
+    basedOnBmi: "Based on BMI",
+    yearsOld: "{y} yrs",
+    logWorkoutTitle: "Log Workout",
+    workoutBonusNote: "Working out adds +500 ml to today's water goal",
+    modalityLbl: "Activity",
+    wtWalk: "Walking", wtStrength: "Weight Training", wtRun: "Running", wtCycling: "Cycling",
+    wtSwim: "Swimming / Aqua", wtHiit: "HIIT / Functional", wtYoga: "Stretching / Yoga", wtOther: "Other",
+    durationMinLbl: "Duration (minutes)",
+    rpeLbl: "Perceived exertion",
+    notesOptLbl: "Notes (optional)",
+    workoutNotesPh: "How you felt, load, distance...",
+    saveWorkoutBtn: "Save workout",
+    workoutHistoryTitle: "Workout History",
+    last7DaysCount: "{n} in the last 7 days",
+    noWorkoutsYet: "No workouts logged yet.",
+    sugDefaultTitle: "Light Starter Walk",
+    sugDefaultDesc: "Enter your weight and height in Settings for a BMI-tailored protocol. Starting with a 25-minute walk already delivers strong metabolic benefits.",
+    sugObTitle: "Low-Impact Walk + Mobility",
+    sugObDesc: "Protects knees and ankles while boosting calorie burn and insulin sensitivity. Gradually add strength training 2–3x/week.",
+    sugOverTitle: "Brisk Walk or Base Strength Training",
+    sugOverDesc: "Combining resistance training with brisk walking directly helps reduce triglycerides, blood glucose, and abdominal fat.",
+    sugFitTitle: "Strength Training + Moderate Cardio",
+    sugFitDesc: "Great BMI range. Focus on lean muscle gain and steady cardiovascular conditioning.",
+    sugLogBtn: "✓ Log suggested workout today ({d} min)",
+    sugMeta: "Activity: {m} · Target effort: {r}/10",
+    sugNoteAuto: "Workout suggested by Vitalis",
+    workoutDoneToday: "✓ Workout completed today",
+    workoutsIn7Days: "{n} workout(s) logged in the last 7 days",
+    viewHistoryBtn: "View history",
+    pendingToday: "Pending today",
+    suggestionLine: "Suggestion: {t} ({d} min)",
+    pendingWorkoutNote: "{n} workout(s) in the last 7 days · Completing adds +500 ml water",
+    completeWorkoutTodayBtn: "✓ Complete today's workout",
+    bloodExamsTitle: "Blood Lab Tests",
+    importPdfBtn: "Import PDF",
+    addMarkerBtn: "+ Add marker",
+    useSampleBtn: "Use sample",
+    printPdfBtn: "Print / PDF",
+    noExamYetTitle: "No lab report imported yet",
+    noExamYetDesc: "Import your lab PDF so Vitalis extracts your data, automatically classifies markers into Normal, Attention, and Alert, and groups them by category.",
+    importExamPdfBtn: "Import lab PDF",
+    testSampleDataBtn: "Try with sample data",
+    fullNameLbl: "Full name", birthDateLbl: "Birth date", sexLbl: "Sex", examDateLbl: "Exam date",
+    notIdentified: "Not identified", notInformedF: "Not provided", notInformedM: "Not provided",
+    statusNormal: "Normal", statusAttention: "Attention", statusAlert: "Alert",
+    filterAll: "All",
+    labRefBandNote: "Cyan band = lab reference range",
+    byCategoryTitle: "Overview by category",
+    noneLbl: "None",
+    noMarkersInFilter: "No markers in this filter.",
+    refPrefix: "Reference: {r}",
+    refNotInformed: "not provided",
+    noExamSummaryMsg: "No lab report imported yet. Upload your lab PDF to view the status summary.",
+    priorityMarkersLbl: "Priority markers (tap to open):",
+    allMarkersNormal: "All markers are within the reference range!",
+    medicalDisclaimer: "Alerts are informational only and do not replace medical evaluation. Clinical interpretation belongs to a healthcare professional.",
+    settingsPageTitle: "Settings",
+    languageTitle: "App Language",
+    languageDesc: "Choose the interface language for Vitalis.",
+    personalDataTitle: "Your Personal Data",
+    enterNamePh: "Enter your name",
+    bioSexLbl: "Biological sex (for body fat % formulas)",
+    selectOpt: "Select...", sexMale: "Male", sexFemale: "Female",
+    currentWeightLbl: "Current body weight (kg)", heightCmLbl: "Height (cm)",
+    saveProfileBtn: "Save profile",
+    profileAutoCalcNote: "Weight and height automatically update your BMI, water goal, and workout plan.",
+    visualExpTitle: "3D Visual Experience",
+    themeDarkDesc: "Bioluminescent deep-space dark with 3D grid and neon",
+    themeLightDesc: "Holographic crystal light with 3D depth",
+    fx3dTitle: "Advanced 3D Effects (Tilt & Animations)",
+    fx3dDesc: "Interactive 3D card tilt and animated spatial background",
+    dataMgmtTitle: "Data Management",
+    dataMgmtDesc: "Your data stays stored locally on this device.",
+    exportBackupBtn: "Export backup",
+    restoreBackupBtn: "Import backup",
+    exportMedSummaryBtn: "Export Medical Summary",
+    resetAllBtn: "Reset everything (start fresh)",
+    waterModalTitle: "Time to drink water!",
+    waterRemMsgRemaining: "You've drunk {t} ml today. {f} ml left to reach your {g} ml goal.",
+    waterRemMsgGoalHit: "Great job! You've reached your {g} ml goal today. Stay hydrated!",
+    waterNotifTitle: "Vitalis — Time to drink water 💧",
+    snooze15Btn: "Snooze 15 min", closeBtn: "Close",
+    resetModalTitle: "Reset all data?",
+    resetModalDesc: "This will erase all app data (profile, hydration, measurements, workouts, reminders, and lab exams) and reset Vitalis to blank.",
+    cancelBtn: "Cancel", confirmResetBtn: "Yes, reset all",
+    addMarkerModalTitle: "Add Biomarker",
+    examNameLbl: "Marker name", examNamePh: "e.g., Glucose, LDL Cholesterol, TSH",
+    valueLbl: "Value", unitLbl: "Unit",
+    refValueLbl: "Reference range (from lab report)", refValuePh: "e.g., 70 to 99 or less than 100",
+    toastLangChanged: "Language changed to English!",
+    toastWaterAdded: "💧 +{ml} ml logged!",
+    toastWaterInvalid: "Enter a valid volume in ml.",
+    toastWaterUndoEmpty: "No entry today to undo.",
+    toastWaterRemoved: "Removed {ml} ml",
+    toastNotifUnsupported: "Your browser does not support system notifications.",
+    toastNotifGranted: "Notifications enabled successfully!",
+    toastNotifDenied: "Permission denied. On-screen alerts still work.",
+    toastNotifTested: "Test notification triggered!",
+    toastSnoozed: "Reminder snoozed for 15 minutes.",
+    toastFxOn: "3D effects enabled!", toastFxOff: "3D effects reduced.",
+    toastNeedWeight: "Please enter at least your body weight.",
+    toastMeasureSaved: "Measurement saved!",
+    toastWorkoutDoneBonus: "Workout done! +500 ml added to today's water goal.",
+    toastWorkoutSaved: "Workout logged!",
+    pdfReading: "Reading your lab PDF...",
+    pdfNoStruct: "No structured values found in this PDF (it may be a scanned image). You can add markers manually.",
+    pdfSuccess: "Lab report imported! {n} markers identified.",
+    toastPdfLoaded: "{n} markers extracted from PDF!",
+    pdfError: "Error reading PDF: {e}",
+    toastSampleLoaded: "Sample lab report loaded.",
+    samplePatient: "Sample Patient",
+    toastMarkerNeedFields: "Enter marker name and value.",
+    toastMarkerAdded: "Marker added!",
+    toastProfileSaved: "Profile updated!",
+    toastBackupExported: "Backup exported!",
+    toastBackupRestored: "Backup restored successfully!",
+    toastBackupInvalid: "Invalid backup file.",
+    toastJsonError: "Error reading backup file.",
+    toastResetDone: "App reset! Ready to start fresh.",
+    cats: {
+      "Lipídios": "Lipids", "Glicemia": "Glucose", "Tireoide": "Thyroid", "Metabolismo": "Metabolism",
+      "Hemograma": "Blood Count", "Fígado": "Liver", "Rins": "Kidneys", "Vitaminas e Minerais": "Vitamins & Minerals",
+      "Hormônios": "Hormones", "Outros": "Other"
+    }
+  },
+  es: {
+    locale: "es-ES",
+    langName: "Español",
+    backToSummary: "Volver al Resumen Diario",
+    navSummary: "Resumen", navWater: "Agua", navMeasures: "Medidas", navWorkouts: "Entrenos", navExams: "Exámenes", navSettings: "Ajustes",
+    mNavSummary: "Inicio", mNavWater: "Agua", mNavMeasures: "Medidas", mNavWorkouts: "Entreno", mNavExams: "Exám.", mNavConfig: "Ajustes",
+    dailySummaryTitle: "Resumen Diario",
+    heroSubtitle: "Vitalis • Acompañante de Salud",
+    defaultUserName: "Tu Nombre (configura en Ajustes)",
+    defaultUserAge: "Agrega tu fecha de nacimiento en Ajustes",
+    ageLabel: "Edad: {age}",
+    ageFormat: "{y} años, {m} meses y {d} días",
+    ageNotCalc: "Edad no calculada",
+    todayHydration: "Hidratación de Hoy",
+    openWaterBtn: "Abrir Agua →",
+    measuresBmiTitle: "Medidas e IMC",
+    openMeasuresBtn: "Abrir Medidas →",
+    todayWorkoutTitle: "Entreno de Hoy",
+    openWorkoutsBtn: "Abrir Entrenos →",
+    examResultsTitle: "Resultado de Exámenes",
+    openExamsBtn: "Abrir Exámenes →",
+    hydrationTitle: "Hidratación",
+    undoBtn: "Deshacer",
+    customVolumePh: "Otro volumen (ml)",
+    addBtn: "Agregar",
+    last7Days: "Últimos 7 días",
+    greenBarGoalHit: "Barra verde neón = meta alcanzada",
+    todayLogs: "Registros de Hoy",
+    recordsCount: "{n} registro(s)",
+    noWaterToday: "Aún no hay vasos registrados hoy.",
+    atTime: "a las {t}",
+    removeTitle: "Eliminar",
+    pctOfGoal: "{p}% de la meta",
+    dailyGoalTitle: "Meta diaria: {g} ml",
+    waterGoalDescTrained: "Base {b} ml + 500 ml extra por el entrenamiento de hoy.",
+    waterGoalDescWeight: "Base de 35 ml × {w} kg. Entrenar hoy suma +500 ml.",
+    waterGoalDescDefault: "Meta estándar de 2.000 ml. Ingresa tu peso en Ajustes para personalizar.",
+    waterSummaryNoteTrained: "Incluye +500 ml extra por el entrenamiento de hoy",
+    waterSummaryNoteWeight: "Meta calculada: 35 ml × {w} kg",
+    waterSummaryNoteDefault: "Meta estándar (ingresa tu peso para personalizar)",
+    waterRemindersTitle: "Recordatorios y Notificaciones de Agua",
+    waterRemindersDesc: "Configura alertas en pantalla y notificaciones en el móvil para recordar beber agua durante el día.",
+    enableAutoReminders: "Activar recordatorios automáticos",
+    enableAutoRemindersSub: "Muestra aviso en pantalla y notificación del dispositivo en el intervalo elegido",
+    gentleSound: "Sonido suave al recordar",
+    gentleSoundSub: "Emite un tono discreto cuando se activa la alerta",
+    reminderIntervalLbl: "Intervalo entre recordatorios",
+    every30m: "Cada 30 minutos", every45m: "Cada 45 minutos", every60m: "Cada 1 hora", every90m: "Cada 1h 30min", every120m: "Cada 2 horas",
+    startTimeLbl: "Hora de inicio", endTimeLbl: "Hora de fin",
+    allowNotifBtn: "Permitir notificaciones en el móvil",
+    testNotifBtn: "Probar notificación ahora",
+    remActive: "Activo ({m} min)", remOff: "Desactivado",
+    remWindow: "Activo entre {s} y {e}",
+    measuresPageTitle: "Medidas y Análisis Corporal",
+    autoBodyAnalysis: "Análisis Corporal Automático",
+    viewWorkoutPlanBtn: "Ver plan de entrenos →",
+    logWeightMeasures: "Registrar Peso y Medidas (% de Grasa)",
+    usNavyMethod: "Método de la Marina de EE. UU.",
+    dateLbl: "Fecha", weightKgLbl: "Peso (kg)", neckCmLbl: "Cuello (cm)", waistCmLbl: "Cintura / Abdomen (cm)", hipCmLbl: "Cadera (cm) — Femenino",
+    saveMeasureBtn: "Guardar medición",
+    measureHistoryTitle: "Historial de Mediciones",
+    noMeasuresYet: "Aún no hay mediciones registradas.",
+    bmiMissingMsg: "Ingresa tu <b>peso</b> y <b>altura</b> en Ajustes para calcular automáticamente el IMC, rango de peso ideal y meta diaria de agua.",
+    fillSettingsBtn: "Completar en Ajustes",
+    bmiUnder: "Bajo peso", bmiUnderTip: "Prioriza fortalecimiento muscular y aporte calórico orientado.",
+    bmiNormal: "Peso adecuado", bmiNormalTip: "¡Excelente rango! Mantén constancia en fuerza y cardio.",
+    bmiOver: "Sobrepeso", bmiOverTip: "Combina caminatas/cardio moderado con entrenamiento de fuerza 3 veces por semana.",
+    bmiOb1: "Obesidad Grado I", bmiOb1Tip: "Enfócate en ejercicios de bajo impacto (caminata, bici, fuerza ligera) para cuidar las articulaciones.",
+    bmiOb2: "Obesidad Grado II+", bmiOb2Tip: "Comienza con actividades de muy bajo impacto (caminatas cortas, hidrogimnasia) y control médico.",
+    kpiCurWeight: "Peso actual", kpiHeight: "Altura", kpiIdealWeight: "Peso ideal estimado", kpiLastBf: "Último % Grasa",
+    bfEstLbl: "% de Grasa Estimado", fatMassLbl: "Masa Grasa", leanMassLbl: "Masa Magra", whrLbl: "Cintura / Altura",
+    bfPreviewHint: "Completa altura (en Ajustes), cuello y cintura{hip} para ver el % de grasa en tiempo real.",
+    andHip: " y cadera",
+    bodyFatTag: "{v}% grasa",
+    waistShort: "Cintura", neckShort: "Cuello", hipShort: "Cadera",
+    workoutsPageTitle: "Entrenamientos",
+    yourBmiPanel: "Tu Panel de IMC",
+    updateWeightHeightBtn: "Actualizar peso/altura",
+    suggestedProtocol: "Protocolo Sugerido para tu Perfil",
+    basedOnBmi: "Basado en el IMC",
+    yearsOld: "{y} años",
+    logWorkoutTitle: "Registrar Entrenamiento",
+    workoutBonusNote: "Entrenar suma +500 ml a tu meta diaria de agua",
+    modalityLbl: "Modalidad",
+    wtWalk: "Caminata", wtStrength: "Musculación", wtRun: "Carrera", wtCycling: "Ciclismo",
+    wtSwim: "Natación / Hidro", wtHiit: "HIIT / Funcional", wtYoga: "Estiramiento / Yoga", wtOther: "Otro",
+    durationMinLbl: "Duración (minutos)",
+    rpeLbl: "Esfuerzo percibido",
+    notesOptLbl: "Observaciones (opcional)",
+    workoutNotesPh: "Cómo te sentiste, carga, distancia...",
+    saveWorkoutBtn: "Registrar entrenamiento",
+    workoutHistoryTitle: "Historial de Entrenamientos",
+    last7DaysCount: "{n} en los últimos 7 días",
+    noWorkoutsYet: "Aún no hay entrenamientos registrados.",
+    sugDefaultTitle: "Caminata Suave Inicial",
+    sugDefaultDesc: "Ingresa peso y altura en Ajustes para un protocolo ajustado a tu IMC. Empezar con 25 min de caminata ya aporta un gran beneficio metabólico.",
+    sugObTitle: "Caminata de Bajo Impacto + Movilidad",
+    sugObDesc: "Protege rodillas y tobillos mientras aumenta el gasto calórico y mejora la sensibilidad a la insulina. Suma musculación 2–3 veces por semana.",
+    sugOverTitle: "Caminata Rápida o Musculación Base",
+    sugOverDesc: "Combinar entrenamiento de fuerza con caminata acelerada ayuda directamente a reducir triglicéridos, glucosa y grasa abdominal.",
+    sugFitTitle: "Entreno de Fuerza + Cardio Moderado",
+    sugFitDesc: "Excelente rango de IMC. Prioriza ganancia de masa magra y acondicionamiento cardiovascular constante.",
+    sugLogBtn: "✓ Registrar entreno sugerido hoy ({d} min)",
+    sugMeta: "Modalidad: {m} · Esfuerzo sugerido: {r}/10",
+    sugNoteAuto: "Entrenamiento sugerido por Vitalis",
+    workoutDoneToday: "✓ Entreno completado hoy",
+    workoutsIn7Days: "{n} entreno(s) registrado(s) en los últimos 7 días",
+    viewHistoryBtn: "Ver historial",
+    pendingToday: "Pendiente hoy",
+    suggestionLine: "Sugerencia: {t} ({d} min)",
+    pendingWorkoutNote: "{n} entreno(s) en los últimos 7 días · Completar suma +500 ml de agua",
+    completeWorkoutTodayBtn: "✓ Completar entreno hoy",
+    bloodExamsTitle: "Exámenes de Sangre",
+    importPdfBtn: "Importar PDF",
+    addMarkerBtn: "+ Agregar marcador",
+    useSampleBtn: "Usar ejemplo",
+    printPdfBtn: "Imprimir / PDF",
+    noExamYetTitle: "Aún no hay exámenes importados",
+    noExamYetDesc: "Importa el PDF de tu laboratorio para que Vitalis identifique tus datos, clasifique automáticamente en Normal, Atención y En alerta y los organice por categoría.",
+    importExamPdfBtn: "Importar examen en PDF",
+    testSampleDataBtn: "Probar con datos de ejemplo",
+    fullNameLbl: "Nombre completo", birthDateLbl: "Fecha de nacimiento", sexLbl: "Sexo", examDateLbl: "Fecha del examen",
+    notIdentified: "No identificado", notInformedF: "No informada", notInformedM: "No informado",
+    statusNormal: "Normal", statusAttention: "Atención", statusAlert: "En alerta",
+    filterAll: "Todos",
+    labRefBandNote: "Franja cian = referencia del laboratorio",
+    byCategoryTitle: "Resumen por categoría",
+    noneLbl: "Ninguno",
+    noMarkersInFilter: "No hay marcadores en este filtro.",
+    refPrefix: "Referencia: {r}",
+    refNotInformed: "no informada",
+    noExamSummaryMsg: "Aún no hay exámenes importados. Sube el PDF de tu laboratorio para ver el resumen por estado.",
+    priorityMarkersLbl: "Marcadores prioritarios (toca para abrir):",
+    allMarkersNormal: "¡Todos los marcadores están dentro del rango de referencia!",
+    medicalDisclaimer: "Las alertas son orientativas y no sustituyen la evaluación médica. La interpretación clínica corresponde a un profesional de la salud.",
+    settingsPageTitle: "Ajustes",
+    languageTitle: "Idioma de la Aplicación",
+    languageDesc: "Elige el idioma de la interfaz de Vitalis.",
+    personalDataTitle: "Tus Datos Personales",
+    enterNamePh: "Escribe tu nombre",
+    bioSexLbl: "Sexo biológico (para fórmulas de % grasa)",
+    selectOpt: "Seleccionar...", sexMale: "Masculino", sexFemale: "Femenino",
+    currentWeightLbl: "Peso corporal actual (kg)", heightCmLbl: "Altura (cm)",
+    saveProfileBtn: "Guardar perfil",
+    profileAutoCalcNote: "Peso y altura actualizan automáticamente tu IMC, meta de agua y plan de entrenos.",
+    visualExpTitle: "Experiencia Visual 3D",
+    themeDarkDesc: "Oscuro espacial bioluminiscente con cuadrícula 3D y neón",
+    themeLightDesc: "Claro holográfico cristalino con profundidad 3D",
+    fx3dTitle: "Efectos 3D Avanzados (Tilt y Animaciones)",
+    fx3dDesc: "Inclinación 3D interactiva en tarjetas y fondo espacial animado",
+    dataMgmtTitle: "Gestión de Datos",
+    dataMgmtDesc: "Tus datos se guardan localmente en este dispositivo.",
+    exportBackupBtn: "Exportar respaldo",
+    restoreBackupBtn: "Importar respaldo",
+    exportMedSummaryBtn: "Exportar Resumen Médico",
+    resetAllBtn: "Restablecer todo (empezar de cero)",
+    waterModalTitle: "¡Hora de beber agua!",
+    waterRemMsgRemaining: "Has bebido {t} ml hoy. Faltan {f} ml para cumplir tu meta de {g} ml.",
+    waterRemMsgGoalHit: "¡Felicidades! Ya cumpliste tu meta de {g} ml hoy. ¡Sigue hidratado!",
+    waterNotifTitle: "Vitalis — Hora de beber agua 💧",
+    snooze15Btn: "Posponer 15 min", closeBtn: "Cerrar",
+    resetModalTitle: "¿Borrar toda la información?",
+    resetModalDesc: "Esta acción eliminará todos los datos de la app (perfil, hidratación, medidas, entrenamientos, recordatorios y exámenes) y dejará Vitalis en blanco.",
+    cancelBtn: "Cancelar", confirmResetBtn: "Sí, borrar todo",
+    addMarkerModalTitle: "Agregar Marcador",
+    examNameLbl: "Nombre del examen", examNamePh: "Ej: Glucosa, Colesterol LDL, TSH",
+    valueLbl: "Valor", unitLbl: "Unidad",
+    refValueLbl: "Valor de referencia (del informe)", refValuePh: "Ej: 70 a 99 o menor que 100",
+    toastLangChanged: "¡Idioma cambiado a Español!",
+    toastWaterAdded: "💧 ¡+{ml} ml registrado!",
+    toastWaterInvalid: "Ingresa un volumen válido en ml.",
+    toastWaterUndoEmpty: "No hay registros hoy para deshacer.",
+    toastWaterRemoved: "Eliminado {ml} ml",
+    toastNotifUnsupported: "Tu navegador no soporta notificaciones del sistema.",
+    toastNotifGranted: "¡Notificaciones activadas con éxito!",
+    toastNotifDenied: "Permiso denegado. Las alertas en pantalla siguen activas.",
+    toastNotifTested: "¡Notificación de prueba enviada!",
+    toastSnoozed: "Recordatorio pospuesto 15 minutos.",
+    toastFxOn: "¡Efectos 3D activados!", toastFxOff: "Efectos 3D reducidos.",
+    toastNeedWeight: "Ingresa al menos tu peso corporal.",
+    toastMeasureSaved: "¡Medición guardada con éxito!",
+    toastWorkoutDoneBonus: "¡Entreno completado! +500 ml agregados a tu meta de agua hoy.",
+    toastWorkoutSaved: "¡Entrenamiento registrado!",
+    pdfReading: "Leyendo el PDF de tu examen...",
+    pdfNoStruct: "No encontré valores estructurados en este PDF (puede ser una imagen escaneada). Puedes agregar los marcadores manualmente.",
+    pdfSuccess: "¡Examen importado con éxito! {n} marcadores identificados.",
+    toastPdfLoaded: "¡{n} marcadores leídos del PDF!",
+    pdfError: "Error al leer PDF: {e}",
+    toastSampleLoaded: "Examen de ejemplo cargado.",
+    samplePatient: "Paciente Ejemplo",
+    toastMarkerNeedFields: "Ingresa el nombre y valor del marcador.",
+    toastMarkerAdded: "¡Marcador agregado!",
+    toastProfileSaved: "¡Perfil actualizado!",
+    toastBackupExported: "¡Respaldo exportado!",
+    toastBackupRestored: "¡Respaldo restaurado con éxito!",
+    toastBackupInvalid: "Archivo de respaldo inválido.",
+    toastJsonError: "Error al leer el archivo de respaldo.",
+    toastResetDone: "¡App restablecida! Lista para empezar de cero.",
+    cats: {
+      "Lipídios": "Lípidos", "Glicemia": "Glucemia", "Tireoide": "Tiroides", "Metabolismo": "Metabolismo",
+      "Hemograma": "Hemograma", "Fígado": "Hígado", "Rins": "Riñones", "Vitaminas e Minerais": "Vitaminas y Minerales",
+      "Hormônios": "Hormonas", "Outros": "Otros"
+    }
+  }
+};
+
+const WORKOUT_KEY_MAP = {
+  "Caminhada": "wtWalk",
+  "Musculação": "wtStrength",
+  "Corrida": "wtRun",
+  "Ciclismo": "wtCycling",
+  "Natação / Hidroginástica": "wtSwim",
+  "HIIT / Funcional": "wtHiit",
+  "Alongamento / Yoga": "wtYoga",
+  "Outro": "wtOther"
+};
+
+function currentLang() {
+  return I18N[state.lang] ? state.lang : "pt";
+}
+function getLocale() {
+  return I18N[currentLang()].locale;
+}
+function t(key, vars = {}) {
+  const dict = I18N[currentLang()] || I18N.pt;
+  let s = dict[key] !== undefined ? dict[key] : (I18N.pt[key] !== undefined ? I18N.pt[key] : key);
+  for (const [k, v] of Object.entries(vars)) {
+    s = s.replaceAll("{" + k + "}", String(v));
+  }
+  return s;
+}
+function catLabel(cat) {
+  const dict = I18N[currentLang()] || I18N.pt;
+  return (dict.cats && dict.cats[cat]) || cat;
+}
+function workoutTypeLabel(wt) {
+  return WORKOUT_KEY_MAP[wt] ? t(WORKOUT_KEY_MAP[wt]) : wt;
+}
+function sexDisplayLabel(s) {
+  if (!s) return t("notInformedM");
+  if (/^m/i.test(s)) return t("sexMale");
+  if (/^f/i.test(s)) return t("sexFemale");
+  return s;
+}
+const fmt = (n, d = 2) => Number(n).toLocaleString(getLocale(), { maximumFractionDigits: d });
+
+function applyLanguageUI() {
+  const lang = currentLang();
+  document.documentElement.lang = getLocale();
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (key) el.textContent = t(key);
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (key) el.setAttribute("placeholder", t(key));
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach(el => {
+    const key = el.getAttribute("data-i18n-title");
+    if (key) el.setAttribute("title", t(key));
+  });
+  const langSel = $("cfg-lang-select");
+  if (langSel) langSel.value = lang;
+  updateClock();
+}
+
+function setLanguage(lang) {
+  state.lang = I18N[lang] ? lang : "pt";
+  saveState();
+  applyLanguageUI();
+  renderAll();
+  toast(t("toastLangChanged"));
+}
+
+function syncHeaderOffset() {
+  const hdr = $("appHeader");
+  if (hdr) {
+    document.documentElement.style.setProperty("--header-h", hdr.offsetHeight + "px");
+  }
+}
+window.addEventListener("resize", syncHeaderOffset);
+window.addEventListener("load", syncHeaderOffset);
+
+function todayKey(offsetDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function emptyState() {
+  return {
+    theme: "dark",
+    lang: "pt",
+    fx3d: true,
+    profile: { name: "", birth: "", sex: "", weight: "", height: "" },
+    water: {},
+    reminders: { enabled: false, interval: 60, start: "08:00", end: "22:00", sound: true },
+    measurements: [],
+    workouts: [],
+    exam: null
+  };
+}
+
+let state = loadState();
+let examFilter = "all";
+let reminderTimer = null;
+let snoozeTimer = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return { ...emptyState(), ...JSON.parse(raw) };
+  } catch (e) {}
+  return emptyState();
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.add("hidden"), 2600);
+}
+
+/* ================= NAVEGAÇÃO, TEMA & EFEITO 3D TILT ================= */
+function goTab(tab) {
+  document.querySelectorAll(".tab-sec").forEach(s => s.classList.toggle("hidden", s.id !== "tab-" + tab));
+  document.querySelectorAll(".nav-btn, .mnav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  renderAll();
+}
+function setTheme(theme) {
+  state.theme = theme === "light" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  $("themeToggle").textContent = state.theme === "dark" ? "☀️" : "🌙";
+  const meta = $("meta-theme-color");
+  if (meta) meta.setAttribute("content", state.theme === "dark" ? "#050a14" : "#eaf2f8");
+  $("opt-light").classList.toggle("active", state.theme === "light");
+  $("opt-dark").classList.toggle("active", state.theme === "dark");
+  saveState();
+}
+function toggleTheme() { setTheme(state.theme === "dark" ? "light" : "dark"); }
+
+function applyFx3d() {
+  const on = state.fx3d !== false;
+  document.body.classList.toggle("fx-reduced", !on);
+  const chk = $("cfg-fx3d");
+  if (chk) chk.checked = on;
+}
+function toggleFx3d() {
+  state.fx3d = $("cfg-fx3d").checked;
+  applyFx3d();
+  saveState();
+  toast(state.fx3d ? t("toastFxOn") : t("toastFxOff"));
+}
+
+function initTiltEffects() {
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("mousemove", e => {
+      if (state.fx3d === false) return;
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty("--mx", x + "px");
+      card.style.setProperty("--my", y + "px");
+      if (card.classList.contains("tilt-card") && window.innerWidth > 760) {
+        const rx = ((y / rect.height) - 0.5) * -5;
+        const ry = ((x / rect.width) - 0.5) * 5;
+        card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+      }
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
+}
+
+/* ================= RELÓGIO AO VIVO & IDADE EXATA ================= */
+function updateClock() {
+  const now = new Date();
+  const loc = getLocale();
+  $("live-time").textContent = now.toLocaleTimeString(loc);
+  $("live-date").textContent = now.toLocaleDateString(loc, { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
+}
+setInterval(updateClock, 1000);
+
+function calcExactAge(birthStr) {
+  if (!birthStr) return null;
+  let y, m, d;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(birthStr)) {
+    [y, m, d] = birthStr.split("-").map(Number);
+  } else if (/^\d{2}\/\d{2}\/\d{4}$/.test(birthStr)) {
+    [d, m, y] = birthStr.split("/").map(Number);
+  } else return null;
+  const birth = new Date(y, m - 1, d);
+  const now = new Date();
+  if (isNaN(birth) || birth > now) return null;
+
+  let years = now.getFullYear() - birth.getFullYear();
+  let months = now.getMonth() - birth.getMonth();
+  let days = now.getDate() - birth.getDate();
+
+  if (days < 0) {
+    months--;
+    const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+    days += prevMonth.getDate();
+  }
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+  return { years, months, days, text: t("ageFormat", { y: years, m: months, d: days }) };
+}
+
+function updateLiveAgeBadge() {
+  const age = calcExactAge($("cfg-birth").value);
+  $("cfg-age-pill").textContent = age ? age.text : t("ageNotCalc");
+}
+
+function formatDateLocal(isoDate) {
+  if (!isoDate) return "";
+  const [y, m, d] = isoDate.split("-").map(Number);
+  if (!y || !m || !d) return isoDate;
+  return new Date(y, m - 1, d).toLocaleDateString(getLocale());
+}
+
+/* ================= CÁLCULOS CORPORAIS (IMC, ÁGUA, % GORDURA) ================= */
+function getBMIInfo() {
+  const w = parseFloat(state.profile.weight);
+  const h = parseFloat(state.profile.height);
+  if (!w || !h || h < 50) return null;
+  const hm = h / 100;
+  const bmi = w / (hm * hm);
+  let label = "", cls = "green", tip = "";
+  if (bmi < 18.5) { label = t("bmiUnder"); cls = "blue"; tip = t("bmiUnderTip"); }
+  else if (bmi < 25) { label = t("bmiNormal"); cls = "green"; tip = t("bmiNormalTip"); }
+  else if (bmi < 30) { label = t("bmiOver"); cls = "yellow"; tip = t("bmiOverTip"); }
+  else if (bmi < 35) { label = t("bmiOb1"); cls = "red"; tip = t("bmiOb1Tip"); }
+  else { label = t("bmiOb2"); cls = "red"; tip = t("bmiOb2Tip"); }
+
+  const minIdeal = 18.5 * hm * hm;
+  const maxIdeal = 24.9 * hm * hm;
+  const pct = Math.min(98, Math.max(2, ((bmi - 14) / (40 - 14)) * 100));
+  return { bmi, label, cls, tip, minIdeal, maxIdeal, pct, weight: w, height: h };
+}
+
+function renderBMIPanelHTML() {
+  const info = getBMIInfo();
+  if (!info) {
+    return `<div style="padding:8px 0;">
+      <p class="muted" style="margin:0 0 12px;">${t("bmiMissingMsg")}</p>
+      <button class="btn sm" onclick="goTab('config')">${t("fillSettingsBtn")}</button>
+    </div>`;
+  }
+  const lastM = state.measurements[0];
+  const bfText = lastM && lastM.bf ? fmt(lastM.bf, 1) + "%" : "—";
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+      <div>
+        <span style="font-size:32px;font-weight:900;">${fmt(info.bmi, 1)}</span>
+        <span class="small">kg/m²</span>
+      </div>
+      <span class="pill ${info.cls}">${info.label}</span>
+    </div>
+    <div class="bmi-scale"><div class="bmi-marker" style="left:${info.pct}%"></div></div>
+    <div class="bmi-labels"><span>18.5</span><span>25</span><span>30</span><span>35</span><span>40+</span></div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="lbl">${t("kpiCurWeight")}</div><div class="val">${fmt(info.weight, 1)} kg</div></div>
+      <div class="kpi"><div class="lbl">${t("kpiHeight")}</div><div class="val">${info.height} cm</div></div>
+      <div class="kpi"><div class="lbl">${t("kpiIdealWeight")}</div><div class="val">${fmt(info.minIdeal, 1)}–${fmt(info.maxIdeal, 1)} kg</div></div>
+      <div class="kpi"><div class="lbl">${t("kpiLastBf")}</div><div class="val">${bfText}</div></div>
+    </div>
+    <p class="small" style="margin:10px 0 0;">${info.tip}</p>
+  `;
+}
+
+function getWaterGoal() {
+  const w = parseFloat(state.profile.weight);
+  const base = w ? Math.round(w * 35) : 2000;
+  const trainedToday = state.workouts.some(tr => tr.date === todayKey());
+  const bonus = trainedToday ? 500 : 0;
+  return { base, bonus, total: base + bonus, trainedToday, hasWeight: !!w };
+}
+
+function getWaterToday() {
+  const list = state.water[todayKey()] || [];
+  return { list, total: list.reduce((s, x) => s + x.ml, 0) };
+}
+
+/* ================= AÇÕES: ÁGUA ================= */
+function addWater(ml) {
+  const k = todayKey();
+  if (!state.water[k]) state.water[k] = [];
+  const time = new Date().toLocaleTimeString(getLocale(), { hour: "2-digit", minute: "2-digit" });
+  state.water[k].unshift({ id: Date.now() + Math.random(), ml: Number(ml), time });
+  saveState();
+  renderAll();
+  const rw = $("water-ring-wrap");
+  if (rw) {
+    rw.classList.remove("burst");
+    void rw.offsetWidth;
+    rw.classList.add("burst");
+  }
+  toast(t("toastWaterAdded", { ml }));
+}
+function addCustomWater() {
+  const v = parseInt($("w-custom").value, 10);
+  if (!v || v < 10) return toast(t("toastWaterInvalid"));
+  $("w-custom").value = "";
+  addWater(v);
+}
+function undoWater() {
+  const k = todayKey();
+  if (!state.water[k] || !state.water[k].length) return toast(t("toastWaterUndoEmpty"));
+  const rem = state.water[k].shift();
+  saveState();
+  renderAll();
+  toast(t("toastWaterRemoved", { ml: rem.ml }));
+}
+function deleteWaterEntry(id) {
+  const k = todayKey();
+  if (!state.water[k]) return;
+  state.water[k] = state.water[k].filter(x => x.id !== id);
+  saveState();
+  renderAll();
+}
+
+/* ================= LEMBRETES & NOTIFICAÇÕES DE ÁGUA ================= */
+function playGentleBeep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.18);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.46);
+  } catch (e) {}
+}
+
+function requestNotifPermission() {
+  if (!("Notification" in window)) return toast(t("toastNotifUnsupported"));
+  Notification.requestPermission().then(res => {
+    if (res === "granted") toast(t("toastNotifGranted"));
+    else toast(t("toastNotifDenied"));
+  });
+}
+
+function saveReminderSettings() {
+  state.reminders = {
+    enabled: $("rem-enabled").checked,
+    sound: $("rem-sound").checked,
+    interval: parseInt($("rem-interval").value, 10) || 60,
+    start: $("rem-start").value || "08:00",
+    end: $("rem-end").value || "22:00"
+  };
+  saveState();
+  scheduleWaterReminders();
+  renderReminderUI();
+}
+
+function withinReminderHours() {
+  const now = new Date();
+  const cur = now.getHours() * 60 + now.getMinutes();
+  const [sh, sm] = (state.reminders.start || "08:00").split(":").map(Number);
+  const [eh, em] = (state.reminders.end || "22:00").split(":").map(Number);
+  return cur >= sh * 60 + sm && cur <= eh * 60 + em;
+}
+
+function scheduleWaterReminders() {
+  clearInterval(reminderTimer);
+  if (!state.reminders.enabled) return;
+  const ms = (state.reminders.interval || 60) * 60 * 1000;
+  reminderTimer = setInterval(() => {
+    if (withinReminderHours()) triggerWaterReminder(false);
+  }, ms);
+}
+
+function triggerWaterReminder(isTest = false) {
+  const { total } = getWaterToday();
+  const goal = getWaterGoal();
+  const falta = Math.max(0, goal.total - total);
+  const msg = falta > 0
+    ? t("waterRemMsgRemaining", { t: total, f: falta, g: goal.total })
+    : t("waterRemMsgGoalHit", { g: goal.total });
+
+  $("water-alert-desc").textContent = msg;
+  $("water-alert-modal").classList.remove("hidden");
+
+  if (state.reminders.sound) playGentleBeep();
+
+  if ("Notification" in window && Notification.permission === "granted") {
+    try { new Notification(t("waterNotifTitle"), { body: msg }); } catch (e) {}
+  }
+  if (isTest) toast(t("toastNotifTested"));
+}
+
+function ackWaterReminder(ml) {
+  addWater(ml);
+  $("water-alert-modal").classList.add("hidden");
+}
+function snoozeWaterReminder() {
+  $("water-alert-modal").classList.add("hidden");
+  clearTimeout(snoozeTimer);
+  snoozeTimer = setTimeout(() => triggerWaterReminder(false), 15 * 60 * 1000);
+  toast(t("toastSnoozed"));
+}
+function closeWaterReminderModal() { $("water-alert-modal").classList.add("hidden"); }
+
+function renderReminderUI() {
+  const r = state.reminders;
+  $("rem-enabled").checked = !!r.enabled;
+  $("rem-sound").checked = r.sound !== false;
+  $("rem-interval").value = String(r.interval || 60);
+  $("rem-start").value = r.start || "08:00";
+  $("rem-end").value = r.end || "22:00";
+  const pill = $("rem-status-pill");
+  pill.textContent = r.enabled ? t("remActive", { m: r.interval }) : t("remOff");
+  pill.className = "pill " + (r.enabled ? "green" : "neutral");
+  $("rem-next-info").textContent = r.enabled ? t("remWindow", { s: r.start, e: r.end }) : "";
+}
+
+/* ================= AÇÕES: MEDIDAS & % GORDURA ================= */
+function calcBodyFat(sex, heightCm, neckCm, waistCm, hipCm) {
+  if (!heightCm || !neckCm || !waistCm) return null;
+  let bf = null;
+  if (sex === "Feminino") {
+    if (!hipCm || waistCm + hipCm - neckCm <= 0) return null;
+    bf = 495 / (1.29579 - 0.35004 * Math.log10(waistCm + hipCm - neckCm) + 0.22100 * Math.log10(heightCm)) - 450;
+  } else {
+    if (waistCm - neckCm <= 0) return null;
+    bf = 495 / (1.0324 - 0.19077 * Math.log10(waistCm - neckCm) + 0.15456 * Math.log10(heightCm)) - 450;
+  }
+  if (!isFinite(bf) || bf < 2 || bf > 65) return null;
+  return bf;
+}
+
+function updateMeasurePreview() {
+  const w = parseFloat($("m-weight").value);
+  const n = parseFloat($("m-neck").value);
+  const wa = parseFloat($("m-waist").value);
+  const hi = parseFloat($("m-hip").value);
+  const h = parseFloat(state.profile.height);
+  const sex = state.profile.sex || "Masculino";
+  const bf = calcBodyFat(sex, h, n, wa, hi);
+  const box = $("m-live-preview");
+  if (!bf) {
+    box.innerHTML = `<div class="small" style="grid-column:1/-1;">${t("bfPreviewHint", { hip: sex === "Feminino" ? t("andHip") : "" })}</div>`;
+    return;
+  }
+  const fatKg = w ? (w * bf) / 100 : null;
+  const leanKg = w ? w - fatKg : null;
+  const whr = h ? wa / h : null;
+  box.innerHTML = `
+    <div class="kpi"><div class="lbl">${t("bfEstLbl")}</div><div class="val">${fmt(bf, 1)}%</div></div>
+    <div class="kpi"><div class="lbl">${t("fatMassLbl")}</div><div class="val">${fatKg ? fmt(fatKg, 1) + " kg" : "—"}</div></div>
+    <div class="kpi"><div class="lbl">${t("leanMassLbl")}</div><div class="val">${leanKg ? fmt(leanKg, 1) + " kg" : "—"}</div></div>
+    <div class="kpi"><div class="lbl">${t("whrLbl")}</div><div class="val">${whr ? fmt(whr, 2) : "—"}</div></div>
+  `;
+}
+
+function saveMeasurement() {
+  const date = $("m-date").value || todayKey();
+  const weight = parseFloat($("m-weight").value);
+  const neck = parseFloat($("m-neck").value) || null;
+  const waist = parseFloat($("m-waist").value) || null;
+  const hip = parseFloat($("m-hip").value) || null;
+  if (!weight) return toast(t("toastNeedWeight"));
+
+  const h = parseFloat(state.profile.height);
+  const bf = calcBodyFat(state.profile.sex || "Masculino", h, neck, waist, hip);
+
+  state.measurements.unshift({ id: Date.now(), date, weight, neck, waist, hip, bf });
+  state.measurements.sort((a, b) => b.date.localeCompare(a.date));
+  state.profile.weight = String(weight);
+  saveState();
+  $("m-neck").value = ""; $("m-waist").value = ""; $("m-hip").value = "";
+  renderAll();
+  toast(t("toastMeasureSaved"));
+}
+function deleteMeasurement(id) {
+  state.measurements = state.measurements.filter(m => m.id !== id);
+  saveState();
+  renderAll();
+}
+
+/* ================= AÇÕES: TREINOS ================= */
+function getSuggestedWorkout() {
+  const bmi = getBMIInfo();
+  if (!bmi) {
+    return { title: t("sugDefaultTitle"), type: "Caminhada", duration: 25, rpe: 4, desc: t("sugDefaultDesc") };
+  }
+  if (bmi.bmi >= 30) {
+    return { title: t("sugObTitle"), type: "Caminhada", duration: 30, rpe: 5, desc: t("sugObDesc") };
+  }
+  if (bmi.bmi >= 25) {
+    return { title: t("sugOverTitle"), type: "Musculação", duration: 40, rpe: 6, desc: t("sugOverDesc") };
+  }
+  return { title: t("sugFitTitle"), type: "Musculação", duration: 45, rpe: 7, desc: t("sugFitDesc") };
+}
+
+function quickLogSuggestedWorkout() {
+  const s = getSuggestedWorkout();
+  state.workouts.unshift({
+    id: Date.now(),
+    date: todayKey(),
+    type: s.type,
+    duration: s.duration,
+    rpe: s.rpe,
+    notes: t("sugNoteAuto")
+  });
+  saveState();
+  renderAll();
+  toast(t("toastWorkoutDoneBonus"));
+}
+
+function saveWorkout() {
+  const type = $("t-type").value;
+  const duration = parseInt($("t-dur").value, 10) || 30;
+  const rpe = parseInt($("t-rpe").value, 10) || 5;
+  const date = $("t-date").value || todayKey();
+  const notes = $("t-notes").value.trim();
+  state.workouts.unshift({ id: Date.now(), date, type, duration, rpe, notes });
+  state.workouts.sort((a, b) => b.date.localeCompare(a.date));
+  $("t-notes").value = "";
+  saveState();
+  renderAll();
+  toast(t("toastWorkoutSaved"));
+}
+function deleteWorkout(id) {
+  state.workouts = state.workouts.filter(w => w.id !== id);
+  saveState();
+  renderAll();
+}
+
+/* ================= EXAMES DE SANGUE (PARSER COMPLETO) ================= */
+function parseRef(text) {
+  const s = (text || "").replace(/(\d)\.(\d{3})(?!\d)/g, "$1$2").replace(/,/g, ".");
+  const n = (s.match(/\d+(?:\.\d+)?/g) || []).map(Number);
+  if (/\sa\s|\sto\s|-|–|até\s+\d+\s+a/i.test(s) && n.length >= 2) {
+    const mRange = s.match(/(\d+(?:\.\d+)?)\s*(?:a|to|-|–)\s*(\d+(?:\.\d+)?)/i);
+    if (mRange) return { low: Number(mRange[1]), high: Number(mRange[2]) };
+    return { low: n[0], high: n[1] };
+  }
+  if (/maior|mayor|superior|acima|above|greater|>=|>/i.test(s) && n.length) return { low: n[0], high: null };
+  if (/menor|inferior|até|hasta|abaixo|below|less|<=|<|desej[aá]vel|deseable|ótimo|otimo|optimal/i.test(s) && n.length) return { low: null, high: n[0] };
+  return { low: null, high: null };
+}
+
+function examStatus(it) {
+  const { value: v, low, high } = it;
+  if (low != null && high != null && v >= low && v <= high) return "green";
+  if (low == null && high != null && v <= high) return "green";
+  if (high == null && low != null && v >= low) return "green";
+  if (low == null && high == null) return "green";
+  const ref = (high != null && v > high) ? high : low;
+  if (!ref) return "yellow";
+  const diffRatio = Math.abs(v - ref) / ref;
+  const s = (it.name || "").toLowerCase();
+  if (/glic|gluc|hemoglobina glicada|hba1c|pot[aá]ssio|potassium|s[oó]dio|sodium|creatinin/.test(s)) {
+    return diffRatio > 0.2 ? "red" : "yellow";
+  }
+  return diffRatio > 0.35 ? "red" : "yellow";
+}
+
+function examCategory(name) {
+  const s = (name || "").toLowerCase();
+  if (/colesterol|cholesterol|triglic|triglyc|vldl|hdl|ldl|apolipoprote/.test(s)) return "Lipídios";
+  if (/glic|gluc|hba1c|hemoglobina glicada|insulina|insulin|homa/.test(s)) return "Glicemia";
+  if (/tiro|thyroid|tsh|t4|t3|tireoglob/.test(s)) return "Tireoide";
+  if (/úrico|urico|uric|pcr|crp|prote[ií]na c|homociste/.test(s)) return "Metabolismo";
+  if (/hemo|hemat|eritr|rbc|wbc|leuc|plaq|platelet|neutr|linf|lymph|mon[óo]c|eos|bas[óo]f|vcm|mcv|hcm|mch|chcm|rdw|vhs/.test(s)) return "Hemograma";
+  if (/\balt\b|\bast\b|tgo|tgp|gama|ggt|bilirrub|bilirub|fosfatase alc|alkaline phos/.test(s)) return "Fígado";
+  if (/creat|ureia|uréia|urea|bun|filtração|egfr|tfg|microalb/.test(s)) return "Rins";
+  if (/vitamina|vitamin|ferritina|ferritin|ferro|iron|zinco|zinc|magn[eé]sio|magnesium|c[aá]lcio|calcium|b12|f[oó]lico|folate/.test(s)) return "Vitaminas e Minerais";
+  if (/testoster|estradiol|progester|cortisol|prolact|fsh|lh|dhea|shbg/.test(s)) return "Hormônios";
+  return "Outros";
+}
+
+async function readPdf(file) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+  let fullText = "";
+  for (let p = 1; p <= pdf.numPages; p++) {
+    const page = await pdf.getPage(p);
+    const content = await page.getTextContent();
+    const rows = [];
+    for (const it of content.items) {
+      const str = (it.str || "").trim();
+      if (!str) continue;
+      const y = it.transform[5];
+      const x = it.transform[4];
+      let row = rows.find(r => Math.abs(r.y - y) < 3.5);
+      if (!row) { row = { y, cells: [] }; rows.push(row); }
+      row.cells.push({ x, str });
+    }
+    rows.sort((a, b) => b.y - a.y);
+    for (const r of rows) {
+      r.cells.sort((a, b) => a.x - b.x);
+      fullText += r.cells.map(c => c.str).join(" ") + "\n";
+    }
+    fullText += "\n";
+  }
+  return fullText;
+}
+
+function parsePatient(text) {
+  const grab = re => { const m = text.match(re); return m ? m[1].trim() : null; };
+  let name = grab(/(?:Nome(?:\s+completo)?|Nombre|Patient|Paciente|Cliente)[:\s]+([A-ZÀ-Úa-zà-ú][A-ZÀ-Úa-zà-ú\s.'-]{3,70}?)(?=\s+(?:Data|Fecha|Date|Nasc|Sexo|Sex|CPF|RG|Idade|Age|Pront|Pedido|OS|Conv|Médico|Unidade)|\n|$)/i);
+  if (!name) name = grab(/(?:Nome|Nombre|Patient|Paciente)[:\s]+([^\n\r]{4,70})/i);
+
+  const birth = grab(/(?:Data\s+de\s+nascimento|Fecha\s+de\s+nacimiento|Date\s+of\s+Birth|DOB|Nascimento|D\.?\s*Nasc\.?|Nasc\.?)[:\s]+(\d{2}\/\d{2}\/\d{4})/i);
+
+  let sex = grab(/(?:Sexo|Sex|Gênero|Gender)[:\s]+(Masculino|Feminino|Femenino|Male|Female|Masc\.?|Fem\.?|M|F)\b/i);
+  if (sex) {
+    if (/^m/i.test(sex)) sex = "Masculino";
+    else if (/^f/i.test(sex)) sex = "Feminino";
+  }
+
+  const date = grab(/(?:Data\s+(?:da\s+)?coleta|Coleta|Data\s+do\s+exame|Fecha\s+del\s+examen|Collection\s+Date|Atendimento|Emissão|Liberação|Realizado\s+em)[:\s]+(\d{2}\/\d{2}\/\d{4})/i)
+    || grab(/\b(\d{2}\/\d{2}\/20\d{2})\b/);
+
+  return { name, birth, sex, date };
+}
+
+const KNOWN_BIOMARKERS = [
+  "Colesterol Total", "Total Cholesterol", "Colesterol HDL", "HDL-Colesterol", "HDL Cholesterol",
+  "Colesterol LDL", "LDL-Colesterol", "LDL Cholesterol", "Colesterol VLDL", "VLDL-Colesterol",
+  "Colesterol Não-HDL", "Colesterol não-HDL", "Triglicérides", "Triglicerídeos", "Triglycerides",
+  "Glicose", "Glicemia", "Glucosa", "Glucose", "Hemoglobina Glicada", "HbA1c", "Insulina", "Insulin",
+  "TSH", "T4 Livre", "Free T4", "T3 Livre", "Ácido Úrico", "Uric Acid", "Ureia", "Uréia", "Creatinina", "Creatinine",
+  "TGO", "AST", "TGP", "ALT", "Gama GT", "GGT", "Bilirrubina Total", "Fosfatase Alcalina",
+  "Hemoglobina", "Hemoglobin", "Hematócrito", "Hematocrit", "Eritrócitos", "Hemácias", "Leucócitos", "Plaquetas", "Platelets",
+  "VCM", "HCM", "CHCM", "RDW", "Neutrófilos", "Linfócitos", "Monócitos", "Eosinófilos", "Basófilos",
+  "Vitamina D", "Vitamin D", "25-Hidroxivitamina D", "Vitamina B12", "Vitamin B12", "Ferritina", "Ferritin", "Ferro Sérico", "Ferro", "Iron",
+  "Sódio", "Sodium", "Potássio", "Potassium", "Cálcio", "Calcium", "Magnésio", "Magnesium",
+  "Proteína C Reativa", "PCR", "CRP", "Testosterona Total", "Testosterona Livre", "Cortisol", "Prolactina", "Estradiol"
+];
+
+function cleanNum(s) {
+  return Number(String(s).replace(/(\d)\.(\d{3})(?!\d)/g, "$1$2").replace(",", "."));
+}
+
+function parseItems(text) {
+  const lines = text.split(/\n+/).map(l => l.trim()).filter(Boolean);
+  const items = [];
+  const seen = new Set();
+  const unitRe = "(mg\\/dL|g\\/dL|mmol\\/L|mUI\\/L|mIU\\/L|uUI\\/mL|µUI\\/mL|ng\\/mL|ng\\/dL|pg\\/mL|U\\/L|UI\\/L|IU\\/L|%|\\/mm³|\\/mm3|mil\\/mm³|milhões\\/mm³|fL|pg|mEq\\/L|mg\\/L|µg\\/dL|ug\\/dL|mL\\/min)";
+
+  function pushItem(name, value, unit, ref) {
+    const cleanName = name.replace(/[:.\-–]+$/, "").trim();
+    if (!cleanName || cleanName.length < 2 || isNaN(value)) return;
+    if (/^(data|fecha|date|cpf|rg|crm|página|page|telefone|cep|cnpj|pedido|os|idade|age|sexo|sex|paciente|patient|médico|método|material|jejum|obs)/i.test(cleanName)) return;
+    const key = cleanName.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    const r = parseRef(ref);
+    items.push({ name: cleanName, value, unit: (unit || "").trim(), ref: (ref || "").trim(), low: r.low, high: r.high, cat: examCategory(cleanName) });
+  }
+
+  const sameLineRe = new RegExp(`^([A-ZÀ-Úa-zà-ú][A-ZÀ-Úa-zà-ú0-9\\s\\-\\/()]{2,42}?)\\s+[:\\-]?\\s*(\\d+(?:\\.\\d{3})*(?:[.,]\\d+)?)\\s*${unitRe}(?:\\s+(.*))?$`, "i");
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(sameLineRe);
+    if (m) {
+      let ref = (m[4] || "").trim();
+      if (!ref && lines[i + 1] && /refer|valor|ótimo|optimal|desej|menor|less|maior|greater|inferior|superior|até|\d+\s*(?:a|to|-)\s*\d+/i.test(lines[i + 1])) {
+        ref = lines[i + 1].replace(/^(?:valor(?:es)?\s+de\s+refer[êe]ncia|reference\s+range|vr|ref\.?)[:\s]*/i, "");
+      }
+      pushItem(m[1], cleanNum(m[2]), m[3], ref);
+    }
+  }
+
+  for (let i = 1; i < lines.length; i++) {
+    const m = lines[i].match(new RegExp(`^(?:resultado[:\\s]*|result[:\\s]*)?(\\d+(?:\\.\\d{3})*(?:[.,]\\d+)?)\\s*${unitRe}?$`, "i"));
+    if (!m) continue;
+    const name = lines[i - 1];
+    if (/\d{2}\/\d{2}\/\d{4}/.test(name) || name.length < 3 || name.length > 50 || /^\d/.test(name)) continue;
+    const next1 = lines[i + 1] || "";
+    const next2 = lines[i + 2] || "";
+    let ref = "";
+    if (/\d|ótimo|optimal|desej|até|menor|less|maior|inferior|superior/i.test(next1) && !/^(método|method|material)/i.test(next1)) ref = next1;
+    else if (/\d|ótimo|optimal|desej|até|menor|less|maior|inferior|superior/i.test(next2)) ref = next2;
+    ref = ref.replace(/^(?:valor(?:es)?\s+de\s+refer[êe]ncia|reference\s+range|vr|ref\.?)[:\s]*/i, "");
+    pushItem(name, cleanNum(m[1]), m[2] || "", ref);
+  }
+
+  for (const bio of KNOWN_BIOMARKERS) {
+    if (seen.has(bio.toLowerCase())) continue;
+    const esc = bio.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(esc + `[^\\n\\d]{0,25}(\\d+(?:\\.\\d{3})*(?:[.,]\\d+)?)\\s*${unitRe}?`, "i");
+    const idx = lines.findIndex(l => re.test(l));
+    if (idx !== -1) {
+      const m = lines[idx].match(re);
+      let ref = "";
+      for (let k = idx; k <= Math.min(idx + 3, lines.length - 1); k++) {
+        if (/refer|ótimo|optimal|desej|menor|less|maior|inferior|superior|até|\d+[.,]?\d*\s*(?:a|to|-)\s*\d+[.,]?\d*/i.test(lines[k])) {
+          const cleaned = lines[k].replace(re, "").replace(/^(?:valor(?:es)?\s+de\s+refer[êe]ncia|reference\s+range|vr|ref\.?)[:\s]*/i, "").trim();
+          if (cleaned) { ref = cleaned; break; }
+        }
+      }
+      pushItem(bio, cleanNum(m[1]), m[2] || "", ref);
+    }
+  }
+  return items;
+}
+
+$("pdf-file").onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  $("pdf-msg").textContent = t("pdfReading");
+  try {
+    const text = await readPdf(f);
+    const patient = parsePatient(text);
+    const itens = parseItems(text);
+    if (!itens.length) {
+      $("pdf-msg").textContent = t("pdfNoStruct");
+      return;
+    }
+    state.exam = { date: patient.date || new Date().toLocaleDateString(getLocale()), patient, itens };
+    if (!state.profile.name && patient.name) state.profile.name = patient.name;
+    if (!state.profile.sex && patient.sex) state.profile.sex = patient.sex;
+    if (!state.profile.birth && patient.birth && /^\d{2}\/\d{2}\/\d{4}$/.test(patient.birth)) {
+      const [dd, mm, yy] = patient.birth.split("/");
+      state.profile.birth = `${yy}-${mm}-${dd}`;
+    }
+    saveState();
+    examFilter = "all";
+    $("pdf-msg").textContent = t("pdfSuccess", { n: itens.length });
+    renderAll();
+    toast(t("toastPdfLoaded", { n: itens.length }));
+  } catch (err) {
+    $("pdf-msg").textContent = t("pdfError", { e: err.message });
+  }
+  e.target.value = "";
+};
+
+function loadSampleExam() {
+  const lang = currentLang();
+  const sampleMap = {
+    pt: [
+      ["LDL-Colesterol", 180, "mg/dL", "Ótimo: menor que 100"],
+      ["Colesterol total", 255, "mg/dL", "Desejável: menor que 190"],
+      ["Colesterol não-HDL", 219, "mg/dL", "Ótimo: menor que 130"],
+      ["Triglicérides", 218, "mg/dL", "Jejum 12 h: menor que 150"],
+      ["HDL-Colesterol", 36, "mg/dL", "Desejável: maior que 40"],
+      ["Glicose", 108, "mg/dL", "70 a 99"],
+      ["TSH", 5.9, "mUI/L", "0,45 a 4,5"],
+      ["Ácido úrico", 7.2, "mg/dL", "3,4 a 7,0"],
+      ["Hemoglobina", 17.0, "g/dL", "13,3 a 16,5"],
+      ["Hematócrito", 49.2, "%", "39,2 a 49,0"],
+      ["Plaquetas", 218000, "/mm³", "151.000 a 304.000"]
+    ],
+    en: [
+      ["LDL Cholesterol", 180, "mg/dL", "Optimal: less than 100"],
+      ["Total Cholesterol", 255, "mg/dL", "Desirable: less than 190"],
+      ["Non-HDL Cholesterol", 219, "mg/dL", "Optimal: less than 130"],
+      ["Triglycerides", 218, "mg/dL", "Fasting 12h: less than 150"],
+      ["HDL Cholesterol", 36, "mg/dL", "Desirable: greater than 40"],
+      ["Glucose", 108, "mg/dL", "70 to 99"],
+      ["TSH", 5.9, "mIU/L", "0.45 to 4.5"],
+      ["Uric Acid", 7.2, "mg/dL", "3.4 to 7.0"],
+      ["Hemoglobin", 17.0, "g/dL", "13.3 to 16.5"],
+      ["Hematocrit", 49.2, "%", "39.2 to 49.0"],
+      ["Platelets", 218000, "/mm³", "151000 to 304000"]
+    ],
+    es: [
+      ["Colesterol LDL", 180, "mg/dL", "Óptimo: menor que 100"],
+      ["Colesterol total", 255, "mg/dL", "Deseable: menor que 190"],
+      ["Colesterol no-HDL", 219, "mg/dL", "Óptimo: menor que 130"],
+      ["Triglicéridos", 218, "mg/dL", "Ayuno 12 h: menor que 150"],
+      ["Colesterol HDL", 36, "mg/dL", "Deseable: mayor que 40"],
+      ["Glucosa", 108, "mg/dL", "70 a 99"],
+      ["TSH", 5.9, "mUI/L", "0,45 a 4,5"],
+      ["Ácido úrico", 7.2, "mg/dL", "3,4 a 7,0"],
+      ["Hemoglobina", 17.0, "g/dL", "13,3 a 16,5"],
+      ["Hematocrito", 49.2, "%", "39,2 a 49,0"],
+      ["Plaquetas", 218000, "/mm³", "151.000 a 304.000"]
+    ]
+  };
+  const data = (sampleMap[lang] || sampleMap.pt).map(([name, value, unit, ref]) => {
+    const r = parseRef(ref);
+    return { name, value, unit, ref, low: r.low, high: r.high, cat: examCategory(name) };
+  });
+  state.exam = {
+    date: new Date().toLocaleDateString(getLocale()),
+    patient: {
+      name: state.profile.name || t("samplePatient"),
+      birth: state.profile.birth ? formatDateLocal(state.profile.birth) : "01/01/1985",
+      sex: state.profile.sex || "Masculino",
+      date: new Date().toLocaleDateString(getLocale())
+    },
+    itens: data
+  };
+  saveState();
+  examFilter = "all";
+  renderAll();
+  toast(t("toastSampleLoaded"));
+}
+
+function openManualExamModal() { $("manual-exam-modal").classList.remove("hidden"); }
+function saveManualBiomarker() {
+  const name = $("me-name").value.trim();
+  const value = parseFloat($("me-val").value);
+  const unit = $("me-unit").value.trim();
+  const ref = $("me-ref").value.trim();
+  if (!name || isNaN(value)) return toast(t("toastMarkerNeedFields"));
+  if (!state.exam) {
+    state.exam = {
+      date: new Date().toLocaleDateString(getLocale()),
+      patient: {
+        name: state.profile.name || t("notIdentified"),
+        birth: state.profile.birth ? formatDateLocal(state.profile.birth) : t("notInformedF"),
+        sex: state.profile.sex || "",
+        date: new Date().toLocaleDateString(getLocale())
+      },
+      itens: []
+    };
+  }
+  const r = parseRef(ref);
+  state.exam.itens.push({ name, value, unit, ref, low: r.low, high: r.high, cat: examCategory(name) });
+  saveState();
+  $("me-name").value = ""; $("me-val").value = ""; $("me-unit").value = ""; $("me-ref").value = "";
+  $("manual-exam-modal").classList.add("hidden");
+  renderAll();
+  toast(t("toastMarkerAdded"));
+}
+
+function setExamFilter(f) { examFilter = f; renderExams(); }
+function jumpToBiomarker(name) {
+  goTab("exames");
+  examFilter = "all";
+  renderExams();
+  setTimeout(() => {
+    const id = "bio-" + name.toLowerCase().replace(/[^a-z0-9]/g, "-");
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("flash");
+      setTimeout(() => el.classList.remove("flash"), 1700);
+    }
+  }, 120);
+}
+
+/* ================= CONFIGURAÇÕES, BACKUP & ZERAR TUDO ================= */
+function saveProfile() {
+  state.profile = {
+    name: $("cfg-name").value.trim(),
+    birth: $("cfg-birth").value,
+    sex: $("cfg-sex").value,
+    weight: $("cfg-weight").value,
+    height: $("cfg-height").value
+  };
+  saveState();
+  renderAll();
+  toast(t("toastProfileSaved"));
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `vitalis-exonos-backup-${todayKey()}.json`;
+  a.click();
+  toast(t("toastBackupExported"));
+}
+
+function importBackup(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (parsed && typeof parsed === "object" && "profile" in parsed) {
+        state = { ...emptyState(), ...parsed };
+        saveState();
+        setTheme(state.theme || "dark");
+        applyFx3d();
+        applyLanguageUI();
+        scheduleWaterReminders();
+        renderAll();
+        toast(t("toastBackupRestored"));
+      } else {
+        toast(t("toastBackupInvalid"));
+      }
+    } catch (err) {
+      toast(t("toastJsonError"));
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+}
+
+function openResetModal() { $("reset-modal").classList.remove("hidden"); }
+function confirmFullReset() {
+  localStorage.removeItem(STORAGE_KEY);
+  clearInterval(reminderTimer);
+  clearTimeout(snoozeTimer);
+  const currentTheme = state.theme;
+  const currentFx = state.fx3d;
+  const savedLang = state.lang;
+  state = emptyState();
+  state.theme = currentTheme;
+  state.fx3d = currentFx;
+  state.lang = savedLang;
+  saveState();
+  $("reset-modal").classList.add("hidden");
+  $("pdf-msg").textContent = "";
+  applyLanguageUI();
+  renderAll();
+  goTab("resumo");
+  toast(t("toastResetDone"));
+}
+
+/* ================= RENDERIZAÇÃO GERAL ================= */
+function renderResumo() {
+  const p = state.profile;
+  $("r-name").textContent = p.name || t("defaultUserName");
+  const age = calcExactAge(p.birth);
+  $("r-age").textContent = age ? t("ageLabel", { age: age.text }) : t("defaultUserAge");
+
+  const wToday = getWaterToday();
+  const wGoal = getWaterGoal();
+  const pct = Math.min(100, Math.round((wToday.total / wGoal.total) * 100));
+  $("r-water-val").textContent = `${wToday.total} ml`;
+  $("r-water-goal").textContent = `/ ${wGoal.total} ml`;
+  $("r-water-pct").textContent = `${pct}%`;
+  $("r-water-bar").style.width = pct + "%";
+  $("r-water-note").textContent = wGoal.trainedToday
+    ? t("waterSummaryNoteTrained")
+    : (wGoal.hasWeight ? t("waterSummaryNoteWeight", { w: p.weight }) : t("waterSummaryNoteDefault"));
+
+  $("r-bmi-box").innerHTML = renderBMIPanelHTML();
+
+  const todayW = state.workouts.filter(w => w.date === todayKey());
+  const weekW = state.workouts.filter(w => w.date >= todayKey(-6));
+  const sug = getSuggestedWorkout();
+  if (todayW.length) {
+    $("r-workout-box").innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <div>
+          <span class="pill green">${t("workoutDoneToday")}</span>
+          <div style="font-weight:800;margin-top:6px;">${workoutTypeLabel(todayW[0].type)} · ${todayW[0].duration} min (RPE ${todayW[0].rpe}/10)</div>
+          <div class="small">${t("workoutsIn7Days", { n: weekW.length })}</div>
+        </div>
+        <button class="btn soft sm" onclick="goTab('treinos')">${t("viewHistoryBtn")}</button>
+      </div>`;
+  } else {
+    $("r-workout-box").innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div>
+          <span class="pill neutral">${t("pendingToday")}</span>
+          <div style="font-weight:800;margin-top:6px;">${t("suggestionLine", { t: sug.title, d: sug.duration })}</div>
+          <div class="small">${t("pendingWorkoutNote", { n: weekW.length })}</div>
+        </div>
+        <button class="btn sm" onclick="quickLogSuggestedWorkout()">${t("completeWorkoutTodayBtn")}</button>
+      </div>`;
+  }
+
+  if (!state.exam || !state.exam.itens || !state.exam.itens.length) {
+    $("r-exams-box").innerHTML = `
+      <p class="muted" style="margin:0 0 12px;">${t("noExamSummaryMsg")}</p>
+      <button class="btn sm" onclick="goTab('exames')">${t("importExamPdfBtn")}</button>`;
+  } else {
+    const items = state.exam.itens.map(i => ({ ...i, status: examStatus(i) }));
+    const g = items.filter(i => i.status === "green");
+    const y = items.filter(i => i.status === "yellow");
+    const r = items.filter(i => i.status === "red");
+    const priority = [...r, ...y].slice(0, 6);
+    $("r-exams-box").innerHTML = `
+      <div class="mini-stat-grid">
+        <button class="mini-stat green" onclick="goTab('exames');setExamFilter('green')"><b>${g.length}</b><span>${t("statusNormal")}</span></button>
+        <button class="mini-stat yellow" onclick="goTab('exames');setExamFilter('yellow')"><b>${y.length}</b><span>${t("statusAttention")}</span></button>
+        <button class="mini-stat red" onclick="goTab('exames');setExamFilter('red')"><b>${r.length}</b><span>${t("statusAlert")}</span></button>
+      </div>
+      ${priority.length ? `<div class="small" style="margin-bottom:7px;">${t("priorityMarkersLbl")}</div>
+      <div class="chips">${priority.map(i => `<span class="chip" onclick="jumpToBiomarker('${i.name.replace(/'/g,"\\'")}')">${i.status === "red" ? "🔴" : "🟡"} ${i.name}: <b>${fmt(i.value)}</b></span>`).join("")}</div>` : `<div class="small">${t("allMarkersNormal")}</div>`}
+    `;
+  }
+}
+
+function renderAgua() {
+  const wToday = getWaterToday();
+  const goal = getWaterGoal();
+  const pct = Math.min(100, Math.round((wToday.total / goal.total) * 100));
+  const circ = 427.25;
+  $("water-ring").style.strokeDashoffset = circ - (circ * pct) / 100;
+  $("w-total").textContent = `${wToday.total} ml`;
+  $("w-pct").textContent = t("pctOfGoal", { p: pct });
+  $("w-goal-title").textContent = t("dailyGoalTitle", { g: goal.total });
+  $("w-goal-desc").textContent = goal.trainedToday
+    ? t("waterGoalDescTrained", { b: goal.base })
+    : (goal.hasWeight ? t("waterGoalDescWeight", { w: state.profile.weight }) : t("waterGoalDescDefault"));
+
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const k = todayKey(-i);
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const lbl = d.toLocaleDateString(getLocale(), { weekday: "short" }).replace(".", "");
+    const ml = (state.water[k] || []).reduce((s, x) => s + x.ml, 0);
+    days.push({ lbl, ml });
+  }
+  const maxVal = Math.max(goal.total, ...days.map(d => d.ml), 500);
+  $("w-chart-7").innerHTML = days.map(d => {
+    const h = Math.round((d.ml / maxVal) * 100);
+    const hit = d.ml >= goal.total;
+    return `<div class="bar-col">
+      <div class="bar-val">${d.ml ? (d.ml / 1000).toFixed(1) + "L" : "0"}</div>
+      <div class="bar-track"><div class="bar-fill ${hit ? "hit" : ""}" style="height:${h}%"></div></div>
+      <div class="bar-lbl">${d.lbl}</div>
+    </div>`;
+  }).join("");
+
+  $("w-count-today").textContent = t("recordsCount", { n: wToday.list.length });
+  $("w-today-list").innerHTML = wToday.list.length
+    ? wToday.list.map(x => `<div class="list-item"><span>💧 <b>${x.ml} ml</b> <span class="small">${t("atTime", { t: x.time })}</span></span><button class="del-btn" onclick="deleteWaterEntry(${x.id})" title="${t("removeTitle")}">✕</button></div>`).join("")
+    : `<div class="small">${t("noWaterToday")}</div>`;
+
+  renderReminderUI();
+}
+
+function renderMedidas() {
+  $("m-bmi-box").innerHTML = renderBMIPanelHTML();
+  if (!$("m-date").value) $("m-date").value = todayKey();
+  if (!$("m-weight").value && state.profile.weight) $("m-weight").value = state.profile.weight;
+  $("m-hip-wrap").classList.toggle("hidden", state.profile.sex === "Masculino");
+  updateMeasurePreview();
+
+  $("m-hist-count").textContent = t("recordsCount", { n: state.measurements.length });
+  $("m-history").innerHTML = state.measurements.length
+    ? state.measurements.map(m => {
+      const parts = [];
+      if (m.waist) parts.push(`${t("waistShort")}: ${m.waist} cm`);
+      if (m.neck) parts.push(`${t("neckShort")}: ${m.neck} cm`);
+      if (m.hip) parts.push(`${t("hipShort")}: ${m.hip} cm`);
+      return `
+      <div class="list-item">
+        <div>
+          <b>${formatDateLocal(m.date)}</b> · ${fmt(m.weight, 1)} kg
+          ${m.bf ? `<span class="pill brand" style="margin-left:6px;">${t("bodyFatTag", { v: fmt(m.bf, 1) })}</span>` : ""}
+          <div class="small">${parts.join(" · ")}</div>
+        </div>
+        <button class="del-btn" onclick="deleteMeasurement(${m.id})">✕</button>
+      </div>`;
+    }).join("")
+    : `<div class="small">${t("noMeasuresYet")}</div>`;
+}
+
+function renderTreinos() {
+  $("t-bmi-box").innerHTML = renderBMIPanelHTML();
+  const sug = getSuggestedWorkout();
+  const age = calcExactAge(state.profile.birth);
+  $("t-plan-tag").textContent = age ? t("yearsOld", { y: age.years }) : t("basedOnBmi");
+  $("t-plan-box").innerHTML = `
+    <div style="font-size:17px;font-weight:800;margin-bottom:4px;">${sug.title}</div>
+    <p class="muted" style="margin:0 0 12px;">${sug.desc}</p>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <button class="btn sm" onclick="quickLogSuggestedWorkout()">${t("sugLogBtn", { d: sug.duration })}</button>
+      <span class="small">${t("sugMeta", { m: workoutTypeLabel(sug.type), r: sug.rpe })}</span>
+    </div>`;
+
+  if (!$("t-date").value) $("t-date").value = todayKey();
+  const weekW = state.workouts.filter(w => w.date >= todayKey(-6));
+  $("t-week-count").textContent = t("last7DaysCount", { n: weekW.length });
+  $("t-history").innerHTML = state.workouts.length
+    ? state.workouts.map(w => `
+      <div class="list-item">
+        <div>
+          <b>${workoutTypeLabel(w.type)}</b> · ${w.duration} min · <span class="pill neutral">RPE ${w.rpe}/10</span>
+          <div class="small">${formatDateLocal(w.date)}${w.notes ? " · " + w.notes : ""}</div>
+        </div>
+        <button class="del-btn" onclick="deleteWorkout(${w.id})">✕</button>
+      </div>`).join("")
+    : `<div class="small">${t("noWorkoutsYet")}</div>`;
+}
+
+function renderExams() {
+  const hasExam = state.exam && state.exam.itens && state.exam.itens.length > 0;
+  $("exam-empty").classList.toggle("hidden", hasExam);
+  $("exam-content").classList.toggle("hidden", !hasExam);
+  if (!hasExam) return;
+
+  const p = state.exam.patient || {};
+  $("ep-name").textContent = p.name || t("notIdentified");
+  $("ep-birth").textContent = p.birth || t("notInformedF");
+  $("ep-sex").textContent = sexDisplayLabel(p.sex);
+  $("ep-date").textContent = p.date || state.exam.date || "-";
+
+  const items = state.exam.itens.map(i => ({ ...i, status: examStatus(i) }));
+  ["green", "yellow", "red"].forEach(s => {
+    const list = items.filter(i => i.status === s);
+    $("en-" + s).textContent = list.length;
+    $("el-" + s).innerHTML = list.length
+      ? list.map(i => `<span class="chip" onclick="jumpToBiomarker('${i.name.replace(/'/g,"\\'")}')">${i.name}</span>`).join("")
+      : `<span class="small">${t("noneLbl")}</span>`;
+  });
+
+  const rows = CATS.map(c => {
+    const l = items.filter(i => i.cat === c);
+    return { c, g: l.filter(i => i.status === "green").length, y: l.filter(i => i.status === "yellow").length, r: l.filter(i => i.status === "red").length };
+  }).filter(r => r.g + r.y + r.r > 0);
+  const seg = (n, cls) => n ? `<div class="seg ${cls}" style="flex:${n}">${n}</div>` : "";
+  $("exam-chart-box").innerHTML = `<h3 style="margin:0 0 12px;font-size:15px;">${t("byCategoryTitle")}</h3>` + rows.map(r =>
+    `<div class="crow"><span>${catLabel(r.c)}</span><div class="cbar">${seg(r.g, "green")}${seg(r.y, "yellow")}${seg(r.r, "red")}</div><span class="ctot">${r.g + r.y + r.r}</span></div>`
+  ).join("");
+
+  ["all", "red", "yellow", "green"].forEach(f => {
+    $("f-" + f).className = "btn sm " + (examFilter === f ? "" : "soft");
+  });
+
+  const filtered = examFilter === "all" ? items : items.filter(i => i.status === examFilter);
+  $("exam-categories").innerHTML = CATS.map(c => {
+    const list = filtered.filter(i => i.cat === c);
+    if (!list.length) return "";
+    return `<div style="margin-bottom:22px;"><h3 style="font-size:15px;margin:0 0 10px;">${catLabel(c)}</h3><div class="bio-grid">${list.map(bioCardHTML).join("")}</div></div>`;
+  }).join("") || `<div class="card"><span class="small">${t("noMarkersInFilter")}</span></div>`;
+}
+
+function bioCardHTML(it) {
+  const lo = it.low ?? 0;
+  const hiRef = it.high ?? (it.low ? it.low * 1.5 : it.value);
+  const max = Math.max(it.value, hiRef) * 1.25 || 1;
+  const pct = v => Math.min(100, Math.max(0, (v / max) * 100));
+  const bl = pct(lo), bw = Math.max(4, pct(hiRef) - bl);
+  const id = "bio-" + it.name.toLowerCase().replace(/[^a-z0-9]/g, "-");
+  const label = { red: t("statusAlert"), yellow: t("statusAttention"), green: t("statusNormal") }[it.status];
+  return `
+    <div class="bio-card ${it.status}" id="${id}">
+      <div class="ctop"><span>${it.name}</span><span class="pill ${it.status}">${label}</span></div>
+      <div class="bval">${fmt(it.value)} <small>${it.unit}</small></div>
+      <div class="bref">${t("refPrefix", { r: it.ref || t("refNotInformed") })}</div>
+      <div class="track"><div class="band" style="left:${bl}%;width:${bw}%"></div><div class="mk ${it.status}" style="left:${pct(it.value)}%"></div></div>
+    </div>`;
+}
+
+function renderConfig() {
+  $("cfg-name").value = state.profile.name || "";
+  $("cfg-birth").value = state.profile.birth || "";
+  $("cfg-sex").value = state.profile.sex || "";
+  $("cfg-weight").value = state.profile.weight || "";
+  $("cfg-height").value = state.profile.height || "";
+  updateLiveAgeBadge();
+}
+
+function renderAll() {
+  renderResumo();
+  renderAgua();
+  renderMedidas();
+  renderTreinos();
+  renderExams();
+  renderConfig();
+}
+
+["m-weight", "m-neck", "m-waist", "m-hip"].forEach(id => $(id).addEventListener("input", updateMeasurePreview));
+
+/* Service Worker for Offline WebAPK */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+
+setTheme(state.theme || "dark");
+applyFx3d();
+applyLanguageUI();
+initTiltEffects();
+syncHeaderOffset();
+updateClock();
+scheduleWaterReminders();
+renderAll();
+</script>
+</body>
+</html>

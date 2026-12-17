@@ -1,0 +1,18 @@
+{
+  "name": "Vitalis — by EXONOS",
+  "short_name": "Vitalis",
+  "description": "Acompanhante de saúde 3D com hidratação, IMC, treinos e leitura automática de exames em PDF — by EXONOS Beyond the code.",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#050a14",
+  "theme_color": "#050a14",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
