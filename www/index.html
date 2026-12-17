@@ -458,7 +458,6 @@
   .hdr-btn:active { transform: translateY(1px) scale(0.97); }
   .hdr-btn.icon-only { width: 40px; padding: 0; font-size: 17px; }
 
-
   /* ===== NAVEGAÇÃO DESKTOP 3D ===== */
   nav.desktop-nav {
     position: sticky;
@@ -1199,6 +1198,128 @@
     body { background: #fff !important; color: #000 !important; padding: 0 !important; }
     .card { box-shadow: none !important; background: #fff !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
   }
+
+  /* Custom Pickers & Select Dropdowns (avoids Android WebView dark/overlay picker bug) */
+  .vpicker {
+    position: relative;
+    width: 100%;
+  }
+  .vpicker-btn {
+    width: 100%;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 13px;
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 600;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.14);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+  }
+  .vpicker-btn:hover, .vpicker-btn:focus {
+    outline: none;
+    border-color: var(--brand-2);
+    box-shadow: 0 0 0 3px var(--brand-soft), inset 0 2px 5px rgba(0,0,0,0.14);
+  }
+  .vpicker-btn .vp-arrow {
+    font-size: 11px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .vpicker-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 95;
+    background: var(--surface-solid);
+    border: 1px solid var(--border-bright);
+    border-radius: 15px;
+    padding: 6px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 20px -6px var(--brand-glow);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .vpicker-opt {
+    width: 100%;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 13.5px;
+    font-weight: 600;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .vpicker-opt:hover {
+    background: var(--surface-2);
+    border-color: var(--border);
+  }
+  .vpicker-opt.selected {
+    background: var(--brand-soft);
+    color: var(--blue);
+    border-color: rgba(56, 189, 248, 0.35);
+    font-weight: 800;
+  }
+  .vdate-popover {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 95;
+    background: var(--surface-solid);
+    border: 1px solid var(--border-bright);
+    border-top: 3px solid var(--brand-2);
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78), 0 0 24px -6px var(--brand-glow);
+  }
+  .vdate-cols {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr 1.15fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .vdate-col-lbl {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  .vdate-select {
+    width: 100%;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 6px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    text-align: center;
+    outline: none;
+  }
+  .vdate-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
 </style>
 </head>
 <body>
@@ -1398,7 +1519,7 @@
       </div>
     </div>
 
-    <div class="card accent-emerald">
+    <div class="card accent-emerald" style="overflow:visible;">
       <div class="card-head">
         <h2 class="card-title">📊 <span data-i18n="last7Days">Últimos 7 dias</span></h2>
         <span class="small" data-i18n="greenBarGoalHit">Barra verde neon = meta atingida</span>
@@ -1664,7 +1785,7 @@
     <h1 class="section-title">⚙️ <span data-i18n="settingsPageTitle">Configurações</span></h1>
 
     <!-- 1. DADOS PESSOAIS (PRIMEIRO QUADRO) -->
-    <div class="card accent-emerald">
+    <div class="card accent-emerald" style="overflow:visible;">
       <div class="card-head">
         <h2 class="card-title">👤 <span data-i18n="personalDataTitle">Seus Dados Pessoais</span></h2>
         <span class="pill brand" id="cfg-age-pill">--</span>
@@ -1676,15 +1797,54 @@
         </div>
         <div class="field">
           <label data-i18n="birthDateLbl">Data de nascimento</label>
-          <input type="date" id="cfg-birth" oninput="updateLiveAgeBadge()">
+          <input type="hidden" id="cfg-birth" value="">
+          <div class="vpicker" id="vbirth-wrap">
+            <button type="button" class="vpicker-btn" id="vbirth-btn" onclick="toggleBirthPicker(event)">
+              <span id="vbirth-display">--/--/----</span>
+              <span class="vp-arrow">📅</span>
+            </button>
+            <div class="vdate-popover hidden" id="vbirth-popover" onclick="event.stopPropagation()">
+              <div class="vdate-cols">
+                <div>
+                  <div class="vdate-col-lbl" id="vdate-lbl-day">Dia</div>
+                  <select class="vdate-select" id="vbirth-day" onchange="syncBirthFromParts()"></select>
+                </div>
+                <div>
+                  <div class="vdate-col-lbl" id="vdate-lbl-month">Mês</div>
+                  <select class="vdate-select" id="vbirth-month" onchange="onBirthMonthYearChange()"></select>
+                </div>
+                <div>
+                  <div class="vdate-col-lbl" id="vdate-lbl-year">Ano</div>
+                  <select class="vdate-select" id="vbirth-year" onchange="onBirthMonthYearChange()"></select>
+                </div>
+              </div>
+              <div class="vdate-actions">
+                <button type="button" class="btn soft sm" id="vbirth-clear-btn" onclick="clearBirthPicker()">Limpar</button>
+                <button type="button" class="btn sm" id="vbirth-ok-btn" onclick="closeBirthPicker()">OK</button>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="field">
           <label data-i18n="bioSexLbl">Sexo biológico (para fórmulas de % gordura)</label>
-          <select id="cfg-sex">
-            <option value="" data-i18n="selectOpt">Selecione...</option>
-            <option value="Masculino" data-i18n="sexMale">Masculino</option>
-            <option value="Feminino" data-i18n="sexFemale">Feminino</option>
-          </select>
+          <input type="hidden" id="cfg-sex" value="">
+          <div class="vpicker" id="vsex-wrap">
+            <button type="button" class="vpicker-btn" id="vsex-btn" onclick="toggleSexPicker(event)">
+              <span id="vsex-display">Selecione...</span>
+              <span class="vp-arrow">▼</span>
+            </button>
+            <div class="vpicker-menu hidden" id="vsex-menu" onclick="event.stopPropagation()">
+              <button type="button" class="vpicker-opt" data-sex-val="" onclick="selectSexOption('')">
+                <span data-i18n="selectOpt">Selecione...</span>
+              </button>
+              <button type="button" class="vpicker-opt" data-sex-val="Masculino" onclick="selectSexOption('Masculino')">
+                <span data-i18n="sexMale">Masculino</span>
+              </button>
+              <button type="button" class="vpicker-opt" data-sex-val="Feminino" onclick="selectSexOption('Feminino')">
+                <span data-i18n="sexFemale">Feminino</span>
+              </button>
+            </div>
+          </div>
         </div>
         <div class="field">
           <label data-i18n="currentWeightLbl">Peso corporal atual (kg)</label>
@@ -1701,16 +1861,28 @@
       </div>
     </div>
 
-    <!-- 2. IDIOMA DO APLICATIVO (QUADRO COMPACTO COM LIST BOX) -->
-    <div class="card accent-cyan">
+    <!-- 2. IDIOMA DO APLICATIVO (QUADRO COMPACTO COM SELETOR CUSTOMIZADO) -->
+    <div class="card accent-cyan" style="overflow:visible;">
       <div class="card-head" style="margin-bottom:0;">
         <h2 class="card-title">🌐 <span data-i18n="languageTitle">Idioma do Aplicativo</span></h2>
-        <div class="field" style="min-width:175px;">
-          <select id="cfg-lang-select" onchange="setLanguage(this.value)" aria-label="Idioma">
-            <option value="pt">🇧🇷 Português</option>
-            <option value="en">🇺🇸 English</option>
-            <option value="es">🇪🇸 Español</option>
-          </select>
+        <div class="field" style="min-width:185px;">
+          <div class="vpicker" id="vlang-wrap">
+            <button type="button" class="vpicker-btn" id="vlang-btn" onclick="toggleLangPicker(event)">
+              <span id="vlang-display">🇧🇷 Português</span>
+              <span class="vp-arrow">▼</span>
+            </button>
+            <div class="vpicker-menu hidden" id="vlang-menu" onclick="event.stopPropagation()">
+              <button type="button" class="vpicker-opt" data-lang-val="pt" onclick="selectLangOption('pt')">
+                <span>🇧🇷 Português</span>
+              </button>
+              <button type="button" class="vpicker-opt" data-lang-val="en" onclick="selectLangOption('en')">
+                <span>🇺🇸 English</span>
+              </button>
+              <button type="button" class="vpicker-opt" data-lang-val="es" onclick="selectLangOption('es')">
+                <span>🇪🇸 Español</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1982,7 +2154,7 @@ const I18N = {
     saveProfileBtn: "Salvar perfil",
     profileAutoCalcNote: "Peso e altura atualizam automaticamente seu IMC, meta de água e plano de treinos.",
     visualExpTitle: "Experiência Visual 3D",
-    themeDarkDesc: "Escuro espacial bioluminescente com grade 3D e neon",
+    themeDarkDesc: "Escuro espacial bioluminiscente com grade 3D e neon",
     themeLightDesc: "Claro holográfico cristalino com profundidade 3D",
     fx3dTitle: "Efeitos 3D Avançados (Tilt & Animações)",
     fx3dDesc: "Inclinação 3D interativa nos cartões e cenário espacial animado",
@@ -2004,6 +2176,10 @@ const I18N = {
     examNameLbl: "Nome do exame", examNamePh: "Ex: Glicose, LDL-Colesterol, TSH",
     valueLbl: "Valor", unitLbl: "Unidade",
     refValueLbl: "Valor de referência (como no laudo)", refValuePh: "Ex: 70 a 99 ou menor que 100",
+    dayShortLbl: "Dia",
+    monthShortLbl: "Mês",
+    yearShortLbl: "Ano",
+    clearBtn: "Limpar",
     toastLangChanged: "Idioma alterado para Português!",
     toastWaterAdded: "💧 +{ml} ml registrado!",
     toastWaterInvalid: "Digite um volume válido em ml.",
@@ -2208,6 +2384,10 @@ const I18N = {
     examNameLbl: "Marker name", examNamePh: "e.g., Glucose, LDL Cholesterol, TSH",
     valueLbl: "Value", unitLbl: "Unit",
     refValueLbl: "Reference range (from lab report)", refValuePh: "e.g., 70 to 99 or less than 100",
+    dayShortLbl: "Day",
+    monthShortLbl: "Month",
+    yearShortLbl: "Year",
+    clearBtn: "Clear",
     toastLangChanged: "Language changed to English!",
     toastWaterAdded: "💧 +{ml} ml logged!",
     toastWaterInvalid: "Enter a valid volume in ml.",
@@ -2412,6 +2592,10 @@ const I18N = {
     examNameLbl: "Nombre del examen", examNamePh: "Ej: Glucosa, Colesterol LDL, TSH",
     valueLbl: "Valor", unitLbl: "Unidad",
     refValueLbl: "Valor de referencia (del informe)", refValuePh: "Ej: 70 a 99 o menor que 100",
+    dayShortLbl: "Día",
+    monthShortLbl: "Mes",
+    yearShortLbl: "Año",
+    clearBtn: "Limpiar",
     toastLangChanged: "¡Idioma cambiado a Español!",
     toastWaterAdded: "💧 ¡+{ml} ml registrado!",
     toastWaterInvalid: "Ingresa un volumen válido en ml.",
@@ -2490,6 +2674,199 @@ function sexDisplayLabel(s) {
 }
 const fmt = (n, d = 2) => Number(n).toLocaleString(getLocale(), { maximumFractionDigits: d });
 
+/* ================= CUSTOM PICKERS (BIRTH DATE, SEX, LANGUAGE) ================= */
+const LANG_LABELS = {
+  pt: "🇧🇷 Português",
+  en: "🇺🇸 English",
+  es: "🇪🇸 Español"
+};
+
+function closeAllCustomPickers() {
+  ["vbirth-popover", "vsex-menu", "vlang-menu"].forEach(id => {
+    const el = $(id);
+    if (el) el.classList.add("hidden");
+  });
+}
+
+document.addEventListener("click", () => {
+  closeAllCustomPickers();
+});
+
+function populateBirthPickerOptions(selectedIso = "") {
+  const daySel = $("vbirth-day");
+  const monthSel = $("vbirth-month");
+  const yearSel = $("vbirth-year");
+  if (!daySel || !monthSel || !yearSel) return;
+
+  const now = new Date();
+  const maxYear = now.getFullYear();
+  const minYear = 1910;
+
+  let py = 1995, pm = 1, pd = 1;
+  if (selectedIso && /^\d{4}-\d{2}-\d{2}$/.test(selectedIso)) {
+    const parts = selectedIso.split("-").map(Number);
+    py = Math.min(maxYear, Math.max(minYear, parts[0] || 1995));
+    pm = Math.min(12, Math.max(1, parts[1] || 1));
+    pd = parts[2] || 1;
+  }
+
+  yearSel.innerHTML = "";
+  for (let y = maxYear; y >= minYear; y--) {
+    const opt = document.createElement("option");
+    opt.value = String(y);
+    opt.textContent = String(y);
+    if (y === py) opt.selected = true;
+    yearSel.appendChild(opt);
+  }
+
+  monthSel.innerHTML = "";
+  for (let m = 1; m <= 12; m++) {
+    const opt = document.createElement("option");
+    opt.value = String(m).padStart(2, "0");
+    const mName = new Date(2025, m - 1, 1).toLocaleDateString(getLocale(), { month: "short" }).replace(".", "");
+    opt.textContent = `${String(m).padStart(2, "0")} - ${mName}`;
+    if (m === pm) opt.selected = true;
+    monthSel.appendChild(opt);
+  }
+
+  rebuildBirthDays(py, pm, pd);
+}
+
+function rebuildBirthDays(year, month, desiredDay = 1) {
+  const daySel = $("vbirth-day");
+  if (!daySel) return;
+  const daysInMonth = new Date(year, month, 0).getDate();
+  const clampedDay = Math.min(daysInMonth, Math.max(1, desiredDay || 1));
+  daySel.innerHTML = "";
+  for (let d = 1; d <= daysInMonth; d++) {
+    const opt = document.createElement("option");
+    opt.value = String(d).padStart(2, "0");
+    opt.textContent = String(d).padStart(2, "0");
+    if (d === clampedDay) opt.selected = true;
+    daySel.appendChild(opt);
+  }
+}
+
+function onBirthMonthYearChange() {
+  const y = parseInt($("vbirth-year").value, 10) || 1995;
+  const m = parseInt($("vbirth-month").value, 10) || 1;
+  const curDay = parseInt($("vbirth-day").value, 10) || 1;
+  rebuildBirthDays(y, m, curDay);
+  syncBirthFromParts();
+}
+
+function syncBirthFromParts() {
+  const y = $("vbirth-year").value;
+  const m = $("vbirth-month").value;
+  const d = $("vbirth-day").value;
+  if (!y || !m || !d) return;
+  const iso = `${y}-${m}-${d}`;
+  $("cfg-birth").value = iso;
+  refreshBirthDisplay();
+  updateLiveAgeBadge();
+}
+
+function clearBirthPicker() {
+  $("cfg-birth").value = "";
+  refreshBirthDisplay();
+  updateLiveAgeBadge();
+  closeAllCustomPickers();
+}
+
+function closeBirthPicker() {
+  syncBirthFromParts();
+  closeAllCustomPickers();
+}
+
+function refreshBirthDisplay() {
+  const iso = $("cfg-birth").value;
+  const disp = $("vbirth-display");
+  if (!disp) return;
+  if (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+    const [y, m, d] = iso.split("-");
+    disp.textContent = `${d}/${m}/${y}`;
+  } else {
+    disp.textContent = "--/--/----";
+  }
+}
+
+function toggleBirthPicker(e) {
+  if (e) e.stopPropagation();
+  const pop = $("vbirth-popover");
+  if (!pop) return;
+  const willOpen = pop.classList.contains("hidden");
+  closeAllCustomPickers();
+  if (willOpen) {
+    populateBirthPickerOptions($("cfg-birth").value);
+    pop.classList.remove("hidden");
+  }
+}
+
+function refreshSexDisplay() {
+  const val = $("cfg-sex").value || "";
+  const disp = $("vsex-display");
+  if (disp) {
+    if (val === "Masculino") disp.textContent = t("sexMale");
+    else if (val === "Feminino") disp.textContent = t("sexFemale");
+    else disp.textContent = t("selectOpt");
+  }
+  document.querySelectorAll("#vsex-menu .vpicker-opt").forEach(btn => {
+    btn.classList.toggle("selected", (btn.dataset.sexVal || "") === val);
+  });
+}
+
+function toggleSexPicker(e) {
+  if (e) e.stopPropagation();
+  const menu = $("vsex-menu");
+  if (!menu) return;
+  const willOpen = menu.classList.contains("hidden");
+  closeAllCustomPickers();
+  if (willOpen) {
+    refreshSexDisplay();
+    menu.classList.remove("hidden");
+  }
+}
+
+function selectSexOption(val) {
+  $("cfg-sex").value = val;
+  refreshSexDisplay();
+  closeAllCustomPickers();
+}
+
+function refreshLangDisplay() {
+  const lang = currentLang();
+  const disp = $("vlang-display");
+  if (disp) disp.textContent = LANG_LABELS[lang] || LANG_LABELS.pt;
+  document.querySelectorAll("#vlang-menu .vpicker-opt").forEach(btn => {
+    btn.classList.toggle("selected", btn.dataset.langVal === lang);
+  });
+  const dLbl = $("vdate-lbl-day");
+  const mLbl = $("vdate-lbl-month");
+  const yLbl = $("vdate-lbl-year");
+  const cBtn = $("vbirth-clear-btn");
+  if (dLbl) dLbl.textContent = t("dayShortLbl");
+  if (mLbl) mLbl.textContent = t("monthShortLbl");
+  if (yLbl) yLbl.textContent = t("yearShortLbl");
+  if (cBtn) cBtn.textContent = t("clearBtn");
+}
+
+function toggleLangPicker(e) {
+  if (e) e.stopPropagation();
+  const menu = $("vlang-menu");
+  if (!menu) return;
+  const willOpen = menu.classList.contains("hidden");
+  closeAllCustomPickers();
+  if (willOpen) {
+    refreshLangDisplay();
+    menu.classList.remove("hidden");
+  }
+}
+
+function selectLangOption(lang) {
+  closeAllCustomPickers();
+  setLanguage(lang);
+}
+
 function applyLanguageUI() {
   const lang = currentLang();
   document.documentElement.lang = getLocale();
@@ -2505,8 +2882,9 @@ function applyLanguageUI() {
     const key = el.getAttribute("data-i18n-title");
     if (key) el.setAttribute("title", t(key));
   });
-  const langSel = $("cfg-lang-select");
-  if (langSel) langSel.value = lang;
+  refreshLangDisplay();
+  refreshSexDisplay();
+  refreshBirthDisplay();
   updateClock();
 }
 
@@ -3592,6 +3970,9 @@ function renderConfig() {
   $("cfg-sex").value = state.profile.sex || "";
   $("cfg-weight").value = state.profile.weight || "";
   $("cfg-height").value = state.profile.height || "";
+  refreshBirthDisplay();
+  refreshSexDisplay();
+  refreshLangDisplay();
   updateLiveAgeBadge();
 }
 
