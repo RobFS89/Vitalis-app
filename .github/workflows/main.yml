@@ -23,14 +23,125 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Instalar ferramentas de imagem (ícone e splash)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin python3-pil
+
       - name: Instalar Capacitor e gerar projeto Android
         run: |
           npm install
           npx cap add android
+
+      - name: Aplicar ícone Vitalis e Splash em todos os tamanhos Android
+        run: |
+          if [ -f www/icon.png ]; then
+            cp -f www/icon.png /tmp/icon_512.png
+          elif [ -f www/icon.svg ]; then
+            rsvg-convert -w 512 -h 512 www/icon.svg -o /tmp/icon_512.png
+          else
+            echo "Erro: www/icon.svg ou www/icon.png não encontrado."
+            exit 1
+          fi
+
+          python3 - <<'EOF'
+          import os, glob
+          from PIL import Image, ImageDraw
+
+          res_dir = "android/app/src/main/res"
+          src = Image.open("/tmp/icon_512.png").convert("RGBA")
+          bg = (7, 18, 36, 255)
+
+          densities = {
+              "mipmap-mdpi": (48, 108),
+              "mipmap-hdpi": (72, 162),
+              "mipmap-xhdpi": (96, 216),
+              "mipmap-xxhdpi": (144, 324),
+              "mipmap-xxxhdpi": (192, 432),
+          }
+
+          for folder, (legacy_sz, fg_sz) in densities.items():
+              out_dir = os.path.join(res_dir, folder)
+              os.makedirs(out_dir, exist_ok=True)
+
+              sq = Image.new("RGBA", (legacy_sz, legacy_sz), bg)
+              icon_fit = src.resize((legacy_sz, legacy_sz), Image.Resampling.LANCZOS)
+              sq.alpha_composite(icon_fit)
+              sq.save(os.path.join(out_dir, "ic_launcher.png"))
+
+              rnd = Image.new("RGBA", (legacy_sz, legacy_sz), (0, 0, 0, 0))
+              mask = Image.new("L", (legacy_sz, legacy_sz), 0)
+              ImageDraw.Draw(mask).ellipse((0, 0, legacy_sz - 1, legacy_sz - 1), fill=255)
+              rnd.paste(sq, (0, 0), mask)
+              rnd.save(os.path.join(out_dir, "ic_launcher_round.png"))
+
+              fg = Image.new("RGBA", (fg_sz, fg_sz), (0, 0, 0, 0))
+              inner_sz = int(round(fg_sz * 0.54))
+              inner = src.resize((inner_sz, inner_sz), Image.Resampling.LANCZOS)
+              offset = (fg_sz - inner_sz) // 2
+              fg.alpha_composite(inner, (offset, offset))
+              fg.save(os.path.join(out_dir, "ic_launcher_foreground.png"))
+
+          values_dir = os.path.join(res_dir, "values")
+          os.makedirs(values_dir, exist_ok=True)
+          with open(os.path.join(values_dir, "ic_launcher_background.xml"), "w", encoding="utf-8") as f:
+              f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#071224</color>\n</resources>\n')
+
+          anydpi_dir = os.path.join(res_dir, "mipmap-anydpi-v26")
+          os.makedirs(anydpi_dir, exist_ok=True)
+          adaptive_xml = '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@color/ic_launcher_background"/>\n    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n</adaptive-icon>\n'
+          for fname in ("ic_launcher.xml", "ic_launcher_round.xml"):
+              with open(os.path.join(anydpi_dir, fname), "w", encoding="utf-8") as f:
+                  f.write(adaptive_xml)
+
+          for sp_path in glob.glob(os.path.join(res_dir, "**/splash.png"), recursive=True):
+              with Image.open(sp_path) as old_sp:
+                  w, h = old_sp.size
+              canvas = Image.new("RGBA", (w, h), (5, 10, 20, 255))
+              logo_sz = int(round(min(w, h) * 0.34))
+              logo = src.resize((logo_sz, logo_sz), Image.Resampling.LANCZOS)
+              canvas.alpha_composite(logo, ((w - logo_sz) // 2, (h - logo_sz) // 2))
+              canvas.convert("RGB").save(sp_path, "PNG")
+          print("Ícones e splash screens do Vitalis aplicados com sucesso!")
+          EOF
+
+      - name: Aplicar Tela Cheia Nativa (MainActivity + styles.xml)
+        run: |
           if [ -f android-native/MainActivity.java ]; then
             mkdir -p android/app/src/main/java/com/exonos/vitalis
             cp -f android-native/MainActivity.java android/app/src/main/java/com/exonos/vitalis/MainActivity.java
           fi
+
+          mkdir -p android/app/src/main/res/values
+          cat <<'EOF' > android/app/src/main/res/values/styles.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+                  <item name="colorPrimary">#050a14</item>
+                  <item name="colorPrimaryDark">#050a14</item>
+                  <item name="colorAccent">#06b6d4</item>
+              </style>
+
+              <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+                  <item name="windowActionBar">false</item>
+                  <item name="windowNoTitle">true</item>
+                  <item name="android:windowFullscreen">true</item>
+                  <item name="android:windowContentOverlay">@null</item>
+                  <item name="android:windowBackground">#050a14</item>
+                  <item name="android:statusBarColor">@android:color/transparent</item>
+                  <item name="android:navigationBarColor">@android:color/transparent</item>
+              </style>
+
+              <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+                  <item name="android:background">@drawable/splash</item>
+                  <item name="android:windowFullscreen">true</item>
+                  <item name="android:windowBackground">#050a14</item>
+                  <item name="android:statusBarColor">@android:color/transparent</item>
+                  <item name="android:navigationBarColor">@android:color/transparent</item>
+              </style>
+          </resources>
+          EOF
+
           npx cap sync android
 
       - name: Compilar APK Instalável
